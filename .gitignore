@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
+
+# ECU Binary / XDF files (リモートpush時に除外したい場合はコメント解除)
+# data/*.bin
+# data/*.BIN
