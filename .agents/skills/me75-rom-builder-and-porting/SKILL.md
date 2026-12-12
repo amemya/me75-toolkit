@@ -83,12 +83,14 @@ description: >-
 
 ```bash
 # 1. 純正復元ROM vs 欧州純正HJ の全4,359項目＋生バイト監査
-#    ※必ず --policy japan-oem-stock を付けること！（ポリシー/allow-items 未指定だと情報表示のみになり合否判定されない）
+#    ※ --policy japan-oem-stock 単体では主要7不変条件を検証し、--target-oem-ref data/rom1.bin も併記すると
+#      inventory §4 の日本OEM全22領域のバイト完全保持（CLAKAT=0x13補正込み）まで厳密検証する。
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_stock.bin \
   --base data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
   --xdf xdf/06A906032HJ_EN_aligned.xdf \
-  --policy japan-oem-stock
+  --policy japan-oem-stock \
+  --target-oem-ref data/rom1.bin
 
 # 2. Stage 1 移植ROM vs 純正復元ROM の全4,359項目＋生バイト監査（許可リスト外の変更があれば exit 1 で失敗）
 python3 src/audit_roms.py post-build \

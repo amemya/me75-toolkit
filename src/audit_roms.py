@@ -72,6 +72,13 @@ JAPAN_EN_OEM_RANGES: Tuple[Tuple[int, int, str], ...] = (
     (0x28002, 0x28031, "VCDS valid Soft Coding table for Japan 5MT (04500 etc.)"),
 )
 
+# Documented §4.4 decision for 06A906032EN (5MT): boost/DV diagnosis tables where 5AT ES differs slightly from 5MT HJ
+JAPAN_EN_SECTION44_REVERT_RANGES: Tuple[Tuple[int, int, str], ...] = (
+    (0x19A2F, 0x19A33, "EDLDRP / LKVDKNMN boost/DV diagnosis thresholds (§4.4: use 5MT HJ stock)"),
+    (0x19A38, 0x19A3F, "TDLDRA / TDLKVDK* diagnosis debounce timers (§4.4: use 5MT HJ stock)"),
+    (0x1F18D, 0x1F204, "KFVPDKLD throttle pressure-ratio map (§4.4: use 5MT HJ stock over 5AT ES)"),
+)
+
 DEFAULT_ES_TUNED_ITEMS: Set[str] = {
     "LDRXN",
     "LDRXNZK",
@@ -259,6 +266,9 @@ def audit_three_way_clusters(
         oem_desc = (
             _span_in_ranges(s, e, JAPAN_EN_OEM_RANGES) if known_oem_profile == "japan-en" else None
         )
+        sec44_desc = (
+            _span_in_ranges(s, e, JAPAN_EN_SECTION44_REVERT_RANGES) if known_oem_profile == "japan-en" else None
+        )
 
         if cs_desc is not None:
             final_dec = "CHECKSUM_IGNORE"
@@ -326,7 +336,10 @@ def audit_three_way_clusters(
                     resolved_by_xdf = True
 
             if not resolved_by_xdf:
-                if oem_desc is not None:
+                if sec44_desc is not None:
+                    final_dec = "REVERT_TO_REF_STOCK"
+                    src_note = f"Stage 3c Resolved via OEM inventory: {sec44_desc}"
+                elif oem_desc is not None:
                     # Check DCLA 0x00 single-byte decat hack warning inside DCLA block!
                     if 0x1078D <= s <= 0x10824 and any(
                         target_mod[p] == 0x00 and ref_stock[p] != 0x00 for p in range(s, e + 1)
@@ -376,6 +389,7 @@ def verify_post_build(
     donor_items: Optional[Sequence[XdfItem]] = None,
     allowed_titles: Optional[Set[str]] = None,
     policy: str = "none",
+    target_oem_ref: Optional[bytes] = None,
 ) -> Tuple[Optional[bool], List[PostBuildItemChange], List[Tuple[int, int, bool, str]]]:
     """Audit all 4,359 XDF items + unmapped raw bytes between built_rom and base_rom.
 
@@ -526,11 +540,24 @@ def verify_post_build(
             (built_rom[0x181BE] == 5, 0x181BE, "CWOBD must be 5 (Japan OBD)"),
             (built_rom[0x107D8] == 0x13, 0x107D8, "CLAKAT must be 0x13 (Japan OEM, not 0x03 EU or 0x00 decat)"),
             (built_rom[0x11C67] == 0, 0x11C67, "CW_NOROMCHKRESET must be 0"),
+            (struct.unpack_from("<H", built_rom, 0x1FA3E)[0] == 26880, 0x1FA3E, "VMAXNB must be 210.0 km/h (raw 26880)"),
         ]
         for inv_ok, inv_addr, inv_msg in invariants:
             if not inv_ok:
                 all_ok = False
                 unmapped_status.append((inv_addr, inv_addr + 1, False, f"Missing mandatory Japan EN invariant: {inv_msg}"))
+
+        # If original target EN dump (--target-oem-ref) is supplied, enforce 100% byte preservation across all 22 JAPAN_EN_OEM_RANGES
+        if target_oem_ref is not None:
+            for lo, hi, desc in JAPAN_EN_OEM_RANGES:
+                for p in range(lo, hi + 1):
+                    expected_b = 0x13 if (p == 0x107D8 and target_oem_ref[p] == 0x00) else target_oem_ref[p]
+                    if built_rom[p] != expected_b:
+                        all_ok = False
+                        unmapped_status.append(
+                            (p, p, False, f"OEM range byte mismatch @ 0x{p:05X} ({desc}): got 0x{built_rom[p]:02X}, expected 0x{expected_b:02X}")
+                        )
+                        break
 
     verdict_ok: Optional[bool] = all_ok if has_policy else None
     return verdict_ok, changes, unmapped_status
@@ -645,6 +672,8 @@ def _cmd_post_build(args: argparse.Namespace) -> int:
         {s.strip() for s in args.allow_items.split(",") if s.strip()} if args.allow_items else None
     )
 
+    target_oem_b = args.target_oem_ref.read_bytes() if args.target_oem_ref else None
+
     verdict_ok, changes, unmapped = verify_post_build(
         built_rom=built_b,
         base_rom=base_b,
@@ -653,6 +682,7 @@ def _cmd_post_build(args: argparse.Namespace) -> int:
         donor_items=donor_items,
         allowed_titles=allow_set,
         policy=args.policy,
+        target_oem_ref=target_oem_b,
     )
 
     raw_diff_cnt = sum(1 for a, b in zip(built_b, base_b) if a != b)
@@ -750,6 +780,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         choices=("none", "japan-oem-stock"),
         default="none",
         help="Built-in verification policy ('japan-oem-stock' verifies pure 06A906032EN stock vs 06A906032HJ)",
+    )
+    pp.add_argument(
+        "--target-oem-ref",
+        type=Path,
+        default=None,
+        help="Optional original target ROM (e.g. data/rom1.bin) to verify 100%% byte preservation across all JAPAN_EN_OEM_RANGES",
     )
     pp.set_defaults(func=_cmd_post_build)
 

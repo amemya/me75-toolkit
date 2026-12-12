@@ -279,6 +279,7 @@ def build_roms(
             base_rom=hj,
             xdf_items=en_xdf_items,
             policy="japan-oem-stock",
+            target_oem_ref=en_remap,
         )
         bad_stock_unmapped = [(s, e, n) for s, e, u_ok, n in stock_unmapped if not u_ok]
         assert ok_stock is True and not bad_stock_unmapped, (
