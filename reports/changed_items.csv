@@ -1,0 +1,231 @@
+﻿kind,title,categories,aligned_address_hex,hn_address_hex,alignment_delta,dimensions,changed_cells,total_cells,units,stock_min,stock_max,mod_min,mod_max,min_delta,max_delta,anomalies,description
+CONSTANT,AZSTLU,DMDSTP,0x104A8,0x104A8,0,1x1,1,1,Zuendungen,4.0,4.0,1.0,1.0,-3.0,-3.0,,Verlängerung der Ausblendanforderung bei Motorstart in Anzahl Zündungen
+CONSTANT,CLAAATUN,DFPM_TUNING,0x10795,0x10795,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Tuningschutz
+CONSTANT,CLABM,DFPM_DDG,0x107A1,0x107A1,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Bezugsmarkengeber
+CONSTANT,CLACIF,DFPM_CIF,0x107AA,0x107AA,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,"Fehlerklasse: CAN-Schnittstelle, interner Fehler"
+CONSTANT,CLADK1P,DFPM_DDVE,0x107AE,0x107AE,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklassse: Drosselklappe 1. Poti
+CONSTANT,CLADK2P,DFPM_DDVE,0x107AF,0x107AF,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: Drosselklappenpotentiometer 2
+CONSTANT,CLADSU,DFPM_GGDSAS,0x107B3,0x107B3,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Umgebungsdrucksensor
+CONSTANT,CLADVEE,DFPM_DDVE,0x107B5,0x107B5,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: DV-E Endstufe
+CONSTANT,CLADVEF,DFPM_DDVE,0x107B6,0x107B6,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: DV-E Fehler bei Federprüfung
+CONSTANT,CLADVEFO,DFPM_DDVE,0x107B7,0x107B7,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,CLADVEFO
+CONSTANT,CLADVEL,DFPM_DDVE,0x107B8,0x107B8,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: DV-E Lageabweichung
+CONSTANT,CLADVER,DFPM_DDVE,0x107BA,0x107BA,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: DV-E Regelbereich
+CONSTANT,CLADVEU,DFPM_DDVE,0x107BC,0x107BC,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: DV-E Fehler beim UMA-Lernen
+CONSTANT,CLADVEUW,DFPM_DDVE,0x107BE,0x107BE,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLADVEUW
+CONSTANT,CLAENWS,DFPM_DENWS,0x107C1,0x107C1,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Nockenwellensteuerung Einlass Nockenwelle
+CONSTANT,CLAENWSE,DFPM_DEKON,0x107C2,0x107C2,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Einlaßnockenwelle- Endstufe
+CONSTANT,CLAEV1,DFPM_DEKON,0x107C4,0x107C4,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: EV Endtsufe 1
+CONSTANT,CLAEV2,DFPM_DEKON,0x107C5,0x107C5,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: EV Endstufe 2
+CONSTANT,CLAEV3,DFPM_DEKON,0x107C6,0x107C6,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: EV Endstufe 3
+CONSTANT,CLAEV4,DFPM_DEKON,0x107C7,0x107C7,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: EV Endstufe 4
+CONSTANT,CLAFP1P,DFPM_GGPED,0x107C8,0x107C8,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,"Fehlerklasse: Poti 1, Fahrpedal"
+CONSTANT,CLAFP2P,DFPM_GGPED,0x107C9,0x107C9,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,"Fehlerklasse: Poti 2, Fahrpedal"
+CONSTANT,CLAFRAU,DFPM_DKVS,0x107CC,0x107CC,0,1x1,1,1,,11.0,11.0,19.0,19.0,8.0,8.0,,Fehlerklasse: LR-Adaption unterer Bereich
+CONSTANT,CLAHRE,DFPM_HRE,0x107D0,0x107D0,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLAHRE
+CONSTANT,CLAHSH,DFPM_DHLSHK,0x107D1,0x107D1,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Heizung Lambdasonde hinter Kat
+CONSTANT,CLAHSHE,DFPM_DEKON,0x107D3,0x107D3,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Endstufe Heizung Lambdasonde hinter Kat
+CONSTANT,CLAHSV,DFPM_DHLSU,0x107D4,0x107D4,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Heizung Lambdasonde vor Kat
+CONSTANT,CLAHSVSA,DFPM_DHLSU,0x107D6,0x107D6,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Heizung Lambdasonde vor Kat
+CONSTANT,CLAKAT,DFPM_DKAT,0x107D8,0x107D8,0,1x1,1,1,,3.0,3.0,0.0,0.0,-3.0,-3.0,,Fehlerklasse: Katalysator
+CONSTANT,CLAKPE,DFPM_DEKON,0x107D9,0x107D9,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: EKP-Relais Endstufe
+CONSTANT,CLALM,DFPM_DHFM,0x107F0,0x107F0,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Hauptfüllungssignal
+CONSTANT,CLALSH,DFPM_DLSH,0x107F1,0x107F1,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Lambdasonde hinter Kat
+CONSTANT,CLALSV,DFPM_DLSU,0x107F2,0x107F2,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Lambdasonde vor Kat
+CONSTANT,CLAMD,DFPM_DMDMIL,0x107F3,0x107F3,0,1x1,1,1,,2.0,2.0,19.0,19.0,17.0,17.0,,"Fehlerklasse:  Aussetzer, Summenfehler (multiple)"
+CONSTANT,CLAMD00,DFPM_DMDMIL,0x107F4,0x107F4,0,1x1,1,1,,2.0,2.0,19.0,19.0,17.0,17.0,,Fehlerklasse:  Aussetzer Zyl. 0
+CONSTANT,CLAMD01,DFPM_DMDMIL,0x107F5,0x107F5,0,1x1,1,1,,2.0,2.0,19.0,19.0,17.0,17.0,,Fehlerklasse:  Aussetzer Zyl. 1
+CONSTANT,CLAMD02,DFPM_DMDMIL,0x107F6,0x107F6,0,1x1,1,1,,2.0,2.0,19.0,19.0,17.0,17.0,,Fehlerklasse:  Aussetzer Zylinder 2
+CONSTANT,CLAMD03,DFPM_DMDMIL,0x107F7,0x107F7,0,1x1,1,1,,2.0,2.0,19.0,19.0,17.0,17.0,,Fehlerklasse:  Aussetzer Zylinder 3
+CONSTANT,CLAN,DFPM_DDG,0x107FB,0x107FB,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: Drehzahlgeber
+CONSTANT,CLANWKW,DFPM_DNWKW,0x107FC,0x107FC,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Zuordnung Nockenwelle zu Kurbelwelle
+CONSTANT,CLAPH,DFPM_DPH,0x107FF,0x107FF,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Phasengeber
+CONSTANT,CLARKAT,DFPM_DKVS,0x10800,0x10800,0,1x1,1,1,,11.0,11.0,19.0,19.0,8.0,8.0,,Fehlerklasse: LR-Adaption additiver Bereich pro Zeit
+CONSTANT,CLASGEEP,DFPM_DSGEEP,0x10803,0x10803,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: SG defekt (EEPROM)
+CONSTANT,CLASLPE,DFPM_DEKON,0x10805,0x10805,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Sekundärluftpumpe Endstufe
+CONSTANT,CLASLS,DFPM_DSLSLRS,0x10806,0x10806,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Sekundärluftsystem
+CONSTANT,CLASLVE,DFPM_DEKON,0x10808,0x10808,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Sekundärluftventil Endstufe
+CONSTANT,CLATA,DFPM_GGTFA,0x1080A,0x1080A,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Ansauglufttemperatur TANS (/Ladeluft-)
+CONSTANT,CLATES,DFPM_DTEV,0x1080C,0x1080C,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,"Fehlerklasse: Tankdiagnose, TEV offen"
+CONSTANT,CLATEVE,DFPM_DEKON,0x1080F,0x1080F,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Tankentlüftungsventil Endstufe
+CONSTANT,CLATM,DFPM_GGTFM,0x10812,0x10812,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Motortemperatur TMOT
+CONSTANT,CLAUBR,DFPM_GGUBR,0x10816,0x10816,0,1x1,1,1,,13.0,13.0,20.0,20.0,7.0,7.0,,Fehlerklasse: UBR Bordnetzspannung über Hauptrelais
+CONSTANT,CLAURRAM,DFPM_DUR,0x10819,0x10819,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Rechnerüberwachung: RAM
+CONSTANT,CLAURROM,DFPM_DUR,0x1081A,0x1081A,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Rechnerüberwachung: ROM
+CONSTANT,CLAURRST,DFPM_DUR,0x1081B,0x1081B,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Rechnerüberwachung: Reset
+CONSTANT,CLAVFZ,DFPM_DVFZ,0x1081D,0x1081D,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,Fehlerklasse: Geschwindigkeitssignal
+CONSTANT,CLAZET1,DFPM_DEKON,0x10820,0x10820,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLAZET1
+CONSTANT,CLAZET2,DFPM_DEKON,0x10821,0x10821,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLAZET2
+CONSTANT,CLAZET3,DFPM_DEKON,0x10822,0x10822,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLAZET3
+CONSTANT,CLAZET4,DFPM_DEKON,0x10823,0x10823,0,1x1,1,1,,3.0,3.0,19.0,19.0,16.0,16.0,,CLAZET4
+CONSTANT,TSFBKVP,DFPM_DBKVP,0x10954,0x10952,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,TSFBKVP
+CONSTANT,TSFCGE,DFPM_CGE,0x1095D,0x1095B,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,"Fehlersummenzeit: CAN-Schnittstelle, Timeout EGS"
+CONSTANT,TSFCKLA,DFPM_CKLA,0x10961,0x1095F,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,TSFCKLA
+CONSTANT,TSFDK,DFPM_DDVE,0x10962,0x10960,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DK - Potentiometer
+CONSTANT,TSFDSBKV,DFPM_DSBKV,0x10966,0x10964,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: BKV
+CONSTANT,TSFDSU,DFPM_GGDSAS,0x10968,0x10966,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Drucksensor Umgebung
+CONSTANT,TSFDSVLU,DFPM_GGDSAS,0x10969,0x10967,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Drucksensorsignalvergleich (DS-L DS-U)
+CONSTANT,TSFDVEE,DFPM_DDVE,0x1096A,0x10968,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Endstufe
+CONSTANT,TSFDVEF,DFPM_DDVE,0x1096B,0x10969,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Fehler bei Federprüfung
+CONSTANT,TSFDVEL,DFPM_DDVE,0x1096D,0x1096B,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Lageabweichung
+CONSTANT,TSFDVER,DFPM_DDVE,0x1096F,0x1096D,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Regelbereich
+CONSTANT,TSFDVEU,DFPM_DDVE,0x10971,0x1096F,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Fehler beim UMA-Lernen
+CONSTANT,TSFDVEV,DFPM_DDVE,0x10974,0x10972,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: DV-E Fehler bei Verstärkerabgleich
+CONSTANT,TSFEGFE,DFPM_EGFE,0x10975,0x10973,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Eingangsgröße Füllunserfassung
+CONSTANT,TSFENWSE,DFPM_DEKON,0x10977,0x10975,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Einlaßnockenwelle- Endstufe
+CONSTANT,TSFEPCLE,DFPM_DEKON,0x10978,0x10976,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Fahrverhaltens- Fehllampe ( Endstufe )
+CONSTANT,TSFEV1,DFPM_DEKON,0x10979,0x10977,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: EV von Zyl. 1
+CONSTANT,TSFEV2,DFPM_DEKON,0x1097A,0x10978,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: EV von Zyl. 2
+CONSTANT,TSFEV3,DFPM_DEKON,0x1097B,0x10979,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: EV von Zyl. 3
+CONSTANT,TSFEV4,DFPM_DEKON,0x1097C,0x1097A,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: EV von Zyl. 4
+CONSTANT,TSFFPP,DFPM_GGPED,0x1097F,0x1097D,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Poti Fahrpedal
+CONSTANT,TSFGECOD,DFPM_GECOD,0x10983,0x10981,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Getriebecodierung CAN
+CONSTANT,TSFGRBH,DFPM_GGFGRH,0x10984,0x10982,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: GRA Bedienhebel
+CONSTANT,TSFHSH,DFPM_DHLSHK,0x10986,0x10984,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Lambdasonden-Heizung hinter Katalysator
+CONSTANT,TSFHSH2,DFPM_DHLSHK,0x10987,0x10985,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,"Fehlersummenzeit: Lambdasonden-Heizung hinter Katalysator, Bank 2"
+CONSTANT,TSFHSV,DFPM_DHLSU,0x10989,0x10987,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Lambdasonden-Heizung vor Katalysator
+CONSTANT,TSFHSVSA,DFPM_DHLSU,0x1098B,0x10989,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Lambdasonden-Heizung vor Katalysator
+CONSTANT,TSFHSVSA2,DFPM_DHLSU,0x1098C,0x1098A,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,"Fehlersummenzeit: Lambdasonden-Heizung vor Katalysator, Bank 2"
+CONSTANT,TSFLKVDK,DFPM_DLDR,0x109A3,0x109A1,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Leck vor Drosselklappe
+CONSTANT,TSFLLR,DFPM_DLLR,0x109A4,0x109A2,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Leerlaufregelung am Anschlag
+CONSTANT,TSFLM,DFPM_DHFM,0x109A5,0x109A3,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: LMM/HLM/HFM
+CONSTANT,TSFMFA,DFPM_DMFB,0x109AE,0x109AC,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: MIL-fremdbestimmt
+CONSTANT,TSFMILE,DFPM_DEKON,0x109AF,0x109AD,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: MIL-Endstufe
+CONSTANT,TSFNWSE,DFPM_DEKON,0x109B2,0x109B0,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Nockenwellensteuerungsventil Endstufe
+CONSTANT,TSFNX,DFPM_DNMAX,0x109B3,0x109B1,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: NMAX - Überschreitung
+CONSTANT,TSFRKAZ,DFPM_DKVS,0x109B6,0x109B4,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: LR-Adaption additiver Bereich pro Zündung
+CONSTANT,TSFSGEEP,DFPM_DSGEEP,0x109B8,0x109B6,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Steuergerät defekt (EEPROM)
+CONSTANT,TSFSGEEW,DFPM_IMS,0x109B9,0x109B7,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Steuergerät defekt (EEPROM WFS-Bereich)
+CONSTANT,TSFSLS,DFPM_DSLSLRS,0x109BB,0x109B9,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Sekundärluft-System
+CONSTANT,TSFSLVE,DFPM_DEKON,0x109BD,0x109BB,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Sekundärluftventil (Endstufe)
+CONSTANT,TSFTA,DFPM_GGTFA,0x109BF,0x109BD,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Ansauglufttemperatur TANS
+CONSTANT,TSFTESF,DFPM_DLDP,0x109C2,0x109C0,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Tankentlüftungssytem Feinleck
+CONSTANT,TSFTUM,DFPM_DUMMY_D,0x109C9,0x109C7,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Umgebungstemperatur TUM
+CONSTANT,TSFUFMV,DFPM_DUF,0x109CC,0x109CA,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Funktionsüberwachung: Momentenvergleich
+CONSTANT,TSFUFSKA,DFPM_DUF,0x109CD,0x109CB,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Funktionsüberwachung: Sicherheits-Kraftstoff-Abschaltung
+CONSTANT,TSFURRAM,DFPM_DUR,0x109CE,0x109CC,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Rechnerüberwachung: RAM
+CONSTANT,TSFURRST,DFPM_DUR,0x109D0,0x109CE,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Rechnerüberwachung: Reset
+CONSTANT,TSFWFS,DFPM_IMS,0x109D3,0x109D1,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Wegfahrsperre
+CONSTANT,TSFWFSRC,DFPM_IMS,0x109D4,0x109D2,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,Fehlersummenzeit: Wegfahrsperre RC-Glied
+CONSTANT,TSFZET1,DFPM_DEKON,0x109D5,0x109D3,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,TSFZET1
+CONSTANT,TSFZET2,DFPM_DEKON,0x109D6,0x109D4,2,1x1,1,1,,40.0,40.0,255.0,255.0,215.0,215.0,,TSFZET2
+CONSTANT,UPWGVG,GGPED,0x10A95,0x10A93,2,1x1,1,1,V,3.3984,3.3984,4.9804,4.9804,1.582,1.582,,PWG-Spannungsschwelle für Vollgasbereich
+CONSTANT,CWBBKD,BBKD,0x10A99,0x10A97,2,1x1,1,1,,0.0,0.0,3.0,3.0,3.0,3.0,,Codewort für %BBKD
+CONSTANT,TKD,BBKD,0x10A9A,0x10A98,2,1x1,1,1,s,2.0,2.0,2.55,2.55,0.55,0.55,,Lernzeit für Kick-Down-Position
+CONSTANT,DZW_AUG,KRACT|TKMWL,0x1122C,0x1122C,0,1x1,1,1,grad KW,0.0,0.0,5.25,5.25,5.25,5.25,,unterer Grenzwert Anpassung Zündwinkel additiv
+CONSTANT,FBA_AOG,KRACT|TKMWL,0x1122D,0x1122D,0,1x1,1,1,-,0.0,0.0,1.9454,1.9454,1.9454,1.9454,,oberer Grenzwert Anpassung Faktor BA
+TABLE,KFMIZUFIL,MDZUL,0x11772,0x1173D,53,8x8,56,64,%,5.0781,99.6094,99.6094,99.6094,0.0,94.5312,0xFF/MAX塗りつぶし (64/64 セル = 最大値張り付き・監視/診断無効化の疑い),Zulässiges indiziertes Moment zur Momentenbegrenzung vor Filter
+TABLE,KFMIZUOF,MDZUL,0x117B2,0x1177D,53,8x8,56,64,%,0.0,90.625,29.2969,99.6094,0.0,99.6094,"0xFF/MAX塗りつぶし (56/64 セル = 最大値張り付き・監視/診断無効化の疑い) / 隣接セル勾配急変 (純正比 7.2倍 @ row=6->7, col=0)",Zulässiges indiziertes Moment zur Momentenbegrenzung
+CONSTANT,CW_NOROMCHKRESET,URROM,0x11C67,0x11C32,53,1x1,1,1,,0.0,0.0,85.0,85.0,85.0,85.0,,CW_NOROMCHKRESET
+TABLE,KFZW,ZWGRU,0x12120,0x120EB,53,16x12,134,192,grad KW,0.0,42.0,0.0,39.0,-7.5,0.0,"隣接セル勾配急変 (純正比 7.0倍 @ row=13, col=5->6)",Zündwinkelkennfeld
+TABLE,KFZW2,ZWGRU,0x121E0,0x121AB,53,16x12,117,192,grad KW,0.0,39.75,0.0,39.0,-12.75,0.0,"隣接セル勾配急変 (純正比 3.5倍 @ row=13, col=5->6)",Zündwinkelkennfeld Variante 2
+CONSTANT,TSWKR,ZWGRU,0x122A0,0x1226B,53,1x1,1,1,s,25.0,25.0,15.0,15.0,-10.0,-10.0,,Totzeit für Summen-ZW-Spätverstellabfrage
+TABLE,FZWWLRLN,ZWWL,0x122A1,0x1226C,53,12x6,6,72,-,0.0,1.9923,0.0,1.9923,0.0,0.75,,Wichtung Delta-Zündwinkel im Warmlauf
+TABLE,KFZWWLNM,ZWWL,0x122E9,0x122B4,53,12x12,27,144,grad KW,-13.5,3.0,-14.25,3.0,-3.0,2.25,,Delta Zündwinkel im Warmlauf
+CONSTANT,AHEAGW_1_A,DMDMIL,0x13314,0x132C2,82,1x1,1,1,,72.0,72.0,65535.0,65535.0,65463.0,65463.0,,Aussetzerhäufigkeit zum Erreichen der gesetzlichen Abgaslimits
+CONSTANT,AHEAGWS_0_A,DMDMIL,0x13316,0x132C4,82,1x1,1,1,,50.0,50.0,65535.0,65535.0,65485.0,65485.0,,Aussetzerhäufigkeit zum Erreichen der gesetzlichen Abgaslimits
+CONSTANT,AHEAGWS_1_A,DMDMIL,0x13318,0x132C6,82,1x1,1,1,,68.0,68.0,65535.0,65535.0,65467.0,65467.0,,Aussetzerhäufigkeit zum Erreichen der gesetzlichen Abgaslimits
+CONSTANT,AHEARV_0_A,DMDMIL,0x1331A,0x132C8,82,1x1,1,1,,45.0,45.0,65535.0,65535.0,65490.0,65490.0,,Aussetzerhäufigkeit zum Erreichen der Ausblendung weiterer Funktionen
+TABLE,KFMIRL,MDFUE,0x150CC,0x15076,86,16x16,99,256,%,0.0,184.8789,0.0,220.4344,0.0,39.0008,"隣接セル勾配急変 (純正比 306.2倍 @ row=4->5, col=14)",Kennfeld für Berechnung Sollfüllung
+TABLE,FKSTT_1_A,ESSTT,0x15548,0x154F3,85,1x12,4,12,-,0.1798,40.7683,0.1798,40.7683,0.0,1.1255,,Faktor Kaltstart
+CONSTANT,VARDEF,K71SR|KDIAG|OBPC_71|TKMWL|VAR_DST,0x159A0,0x1594A,86,1x1,1,1,,11500.0,11500.0,4500.0,4500.0,-7000.0,-7000.0,,Default Variante für Variantencodierung
+TABLE,KFMIOP,MDBAS|MDMAX,0x16970,0x166EC,644,16x11,15,176,%,3.6273,83.2372,3.6273,90.562,0.0,9.0477,,Kennfeld optimales Motormoment
+CONSTANT,NMAX,DFFTCNV|NMAXMD,0x16AF4,0x16870,644,1x1,1,1,U/min,6800.0,6800.0,7000.0,7000.0,200.0,200.0,,Drehzahlbegrenzung
+CONSTANT,NMAXDV,NMAXMD,0x16AF6,0x16872,644,1x1,1,1,U/min,6600.0,6600.0,7000.0,7000.0,400.0,400.0,,Drehzahlbegrenzung bei Fehlererkennung Geschwindigkeitssignal
+CONSTANT,CWOBD,PROKON|TC1MOD,0x181BE,0x181BE,0,1x1,1,1,,6.0,6.0,5.0,5.0,-1.0,-1.0,,Codewort für Konfiguration OBD Zertifikationsnachweis
+TABLE,SML05DKUB_0_A,DKATLRS|SSTB,0x181DF,0x181DF,0,1x5,5,5,kg/h,8.0,24.0,20.0,60.0,12.0,36.0,,Stützstellenvert. Luftmasse
+TABLE,SNM05DKUB_0_A,DKATLRS|SSTB,0x18204,0x18204,0,1x5,5,5,Upm,680.0,840.0,1720.0,2720.0,1040.0,1880.0,,Stützstellenvert. nmot
+CONSTANT,CWNOSCAT,TCKOMUE,0x183D2,0x183EC,-26,1x1,1,1,,1.0,1.0,0.0,0.0,-1.0,-1.0,,Codewort zum Abschalten der Scan Tool Kommunikation
+CONSTANT,TMILAS,BGMIL,0x1844D,0x18468,-27,1x1,1,1,s,0.0,0.0,1.0,1.0,1.0,1.0,,Dauer der MIL-Aktivierung nach Start zur Sichtbarkeitsprüfung
+TABLE,KATBFML_0_A,DKATLRS,0x187C0,0x187DC,-28,1x5,5,5,s,61.0,255.0,98.0,183.0,-139.0,37.0,,Filterzeitkonstante für Signaldämpfung in Katbelastung
+TABLE,KFKABMT_0_A,DKATLRS,0x187E0,0x187FC,-28,8x8,64,64,-,1.0001,1.0001,0.4922,1.1798,-0.5078,0.1797,X軸ブレークポイント変更あり / Y軸ブレークポイント変更あり,"Kennfeld Korrekturfaktor für berechnete Amplitude, abhängig von ml und Kat.-Tem"
+TABLE,RLDKTSO_0_A,DKATLRS,0x18873,0x1888F,-28,1x5,5,5,%,45.0,45.0,32.25,42.75,-12.75,-2.25,,Obere Lastkennlinie für DKAT-aktiv
+TABLE,RLDKTSU_0_A,DKATLRS,0x1887D,0x18899,-28,1x5,4,5,%,14.25,16.5,14.25,20.25,0.0,3.75,,Untere Lastkennlinie für DKAT-aktiv
+TABLE,RLDKTSU_1_A,DKATLRS,0x18882,0x1889E,-28,1x5,2,5,%,18.0,35.25,18.0,39.75,0.0,4.5,,Untere Lastkennlinie für DKAT-aktiv
+CONSTANT,UADPLMX,GGDSAS,0x18A14,0x18A32,-30,1x1,1,1,V,4.8827,4.8827,4.9804,4.9804,0.0977,0.0977,,max. Spannungswert für Diagnose Drucksensor Ladedruck
+CONSTANT,UADPUMX,GGDSAS,0x18A16,0x18A34,-30,1x1,1,1,V,4.8827,4.8827,4.9804,4.9804,0.0977,0.0977,,max. Spannungswert für Diagnose Drucksensor
+TABLE,FNSSM_1_A,ESNST,0x18C53,0x18C71,-30,1x12,6,12,-,0.1875,1.5469,0.1875,1.7969,0.0,0.25,,Nachstartanhebung
+TABLE,KFLBTS,LAMBTS,0x19307,0x19325,-30,12x16,42,192,-,0.6954,1.3438,0.6797,1.3438,-0.0469,0.0,,Lambdasoll für Bauteileschutz
+CONSTANT,UMDYLDR,LDRPID,0x19923,0x19941,-30,1x1,1,1,hPa,100.0,100.0,1270.0,1270.0,1170.0,1170.0,,Umschaltschwelle Dynamik LDR
+TABLE,KFLDRXO,LDOB,0x19954,0x19972,-30,8x4,18,32,%,0.0,10.5,0.0,0.0,-10.5,0.0,全セル 0 埋め（機能無効化）,Delta Füllung (rl) im Overboostbetrieb
+TABLE,TLDOBAN,LDOB,0x1997C,0x1999A,-30,1x8,8,8,s,10.0,10.0,0.0,0.0,-10.0,-10.0,全セル 0 埋め（機能無効化）,Zeit für LDR-Overboost aktiv
+CONSTANT,EDLDRP,DLDR,0x19A2F,0x19A58,-41,1x1,1,1,hPa,300.0,300.0,1270.0,1270.0,970.0,970.0,,Schwelle Regelabweichung für Diagnose LDR-Regelabweichung positiv
+CONSTANT,LKVDKNMN,DLDR,0x19A33,0x19A5C,-41,1x1,1,1,Upm,400.0,400.0,10000.0,10000.0,9600.0,9600.0,,Drehzahlschwelle für Leckekennung vor DK beim Turbo
+CONSTANT,TDLDRA,DLDR,0x19A38,0x19A61,-41,1x1,1,1,s,3.0,3.0,12.5,12.5,9.5,9.5,,Zeitschwelle für Dia LDR - Regelabweichung
+CONSTANT,TDLKVDKLL,DLDR,0x19A3C,0x19A65,-41,1x1,1,1,s,0.15,0.15,0.35,0.35,0.2,0.2,,Zeitverzögerung für setzen von E_lkvdk im Saugbetrieb untere Schwelle
+CONSTANT,TDLKVDKS,DLDR,0x19A3D,0x19A66,-41,1x1,1,1,s,1.0,1.0,1.2,1.2,0.2,0.2,,Zeitverzögerung für setzen von E_lkvdk im Saugbetrieb
+CONSTANT,TDLKVDKST,DLDR,0x19A3E,0x19A67,-41,1x1,1,1,s,3.0,3.0,5.0,5.0,2.0,2.0,,Zeitverzögerung für setzen von E_lkvdk nach Startende
+CONSTANT,TDLKVDKT,DLDR,0x19A3F,0x19A68,-41,1x1,1,1,s,0.5,0.5,0.9,0.9,0.4,0.4,,Zeitverzögerung für setzen von E_lkvdk im Ladebetrieb ab B_ll=true
+CONSTANT,CWDLDP,DLDP,0x1A155,0x1A1B9,-100,1x1,1,1,,1.0,1.0,3.0,3.0,2.0,2.0,,Codewort Leckdiagnose DLDP
+CONSTANT,DELTATA,DLDP,0x1A156,0x1A1BA,-100,1x1,1,1,Grad C,9.75,9.75,5.25,5.25,-4.5,-4.5,,Delta  Ansauglufttemperatur zu Starttemperatur des Motors
+CONSTANT,DTMLDP,DLDP,0x1A165,0x1A1C9,-100,1x1,1,1,Grad C,0.75,0.75,49.5,49.5,48.75,48.75,,Differenz Motorabstelltemperatur - TMOT bei Start
+CONSTANT,CNOKT,ZWGRU,0x1A240,0x1A2A4,-100,1x1,1,1,,1.0,1.0,0.0,0.0,-1.0,-1.0,,Codewort Niederoktan-Kraftstoff
+TABLE,KFDZK,ZWGRU,0x1A241,0x1A2A5,-100,16x12,16,192,grad KW,-4.5,0.0,-4.5,0.0,-1.5,3.0,,delta Zündwinkel bei Dauerklopfen
+TABLE,KATBFXM_0_A,DKATLRS,0x1BBE0,0x1BC44,-100,1x5,5,5,1/s,12.0,21.0,20.0,28.0,7.0,9.0,,Maximale Katbelastungsschwelle für Stoppbedingung
+CONSTANT,KATBFXT_0_A,DKATLRS,0x1BBFA,0x1BC5E,-100,1x1,1,1,1/s,16.0,16.0,20.0,20.0,4.0,4.0,,"Maximale Katbelastungsschwelle für Stoppbedingung, Testerbetrieb"
+CONSTANT,TDKATAKT_0_A,DKATLRS,0x1BC02,0x1BC66,-100,1x1,1,1,s,60.0,60.0,90.0,90.0,30.0,30.0,,Schwellwert Zyklus fertig wenn aktive Überwachungszeit > TDKATAKT
+CONSTANT,AHKATMN_0_A,DKATLRS,0x1BC12,0x1BC76,-100,1x1,1,1,-,0.3398,0.3398,0.9882,0.9882,0.6484,0.6484,,"Schwellwert Katalysator gut,  AHKAT < AHKATMN"
+CONSTANT,AHKATMN_1_A,DKATLRS,0x1BC13,0x1BC77,-100,1x1,1,1,-,0.2383,0.2383,0.9882,0.9882,0.75,0.75,,"Schwellwert Katalysator gut,  AHKAT < AHKATMN"
+CONSTANT,AHKATMX_0_A,DKATLRS,0x1BC14,0x1BC78,-100,1x1,1,1,-,0.3984,0.3984,0.996,0.996,0.5976,0.5976,,"Schwellwert Katalysator defekt,  AHKAT > AHKATMX"
+CONSTANT,AHKATMX_1_A,DKATLRS,0x1BC15,0x1BC79,-100,1x1,1,1,-,0.3008,0.3008,0.996,0.996,0.6953,0.6953,,"Schwellwert Katalysator defekt,  AHKAT > AHKATMX"
+CONSTANT,AHKTMXT_0_A,DKATLRS,0x1BC16,0x1BC7A,-100,1x1,1,1,-,0.3984,0.3984,0.996,0.996,0.5976,0.5976,,Schwellwert Katalysator defekt bei Testerbetrieb
+CONSTANT,AHKTMXT_1_A,DKATLRS,0x1BC17,0x1BC7B,-100,1x1,1,1,-,0.3203,0.3203,0.996,0.996,0.6757,0.6757,,Schwellwert Katalysator defekt bei Testerbetrieb
+CONSTANT,AZLRKTD_0_A,DKATLRS,0x1BC18,0x1BC7C,-100,1x1,1,1,-,0.0303,0.0303,0.0,0.0,-0.0303,-0.0303,,Zwangsamplitude für Lambdaregelung aus Kat-Diagnose
+CONSTANT,AZLRKTT_0_A,DKATLRS,0x1BC1A,0x1BC7E,-100,1x1,1,1,-,0.0303,0.0303,0.0,0.0,-0.0303,-0.0303,,Zwangsamplitude für Lambdaregelung aus Kat-Diagnose bei Testeranforderung
+CONSTANT,DRLKTDP_0_A,DKATLRS,0x1BC1C,0x1BC80,-100,1x1,1,1,%,3.0,3.0,-2.25,-2.25,-5.25,-5.25,,Schwelle für Laständerung in Kat-Diagnose
+CONSTANT,DRLKTDPT_0_A,DKATLRS,0x1BC1E,0x1BC82,-100,1x1,1,1,%,3.0,3.0,-2.25,-2.25,-5.25,-5.25,,Schwelle für Laständerung in Kat-Diagnose bei Testeransteuerung
+CONSTANT,KATBFMN_0_A,DKATLRS,0x1BC24,0x1BC88,-100,1x1,1,1,-,0.3398,0.3398,0.2695,0.2695,-0.0703,-0.0703,,Schwellwert für kleine Katalysatorbelastung
+CONSTANT,KATBFMNT_0_A,DKATLRS,0x1BC26,0x1BC8A,-100,1x1,1,1,-,0.1992,0.1992,0.2695,0.2695,0.0703,0.0703,,Schwellwert für kleine Katalysatorbelastung bei Testeransteuerung
+CONSTANT,KATBFN_0_A,DKATLRS,0x1BC28,0x1BC8C,-100,1x1,1,1,-,0.5195,0.5195,0.4101,0.4101,-0.1094,-0.1094,,normierter Mittelwert der Sondenamplitude
+CONSTANT,KATBSG_0_A,DKATLRS,0x1BC2A,0x1BC8E,-100,1x1,1,1,mg,10.4167,10.4167,18.2292,18.2292,7.8125,7.8125,,Katalysatorspeichergröße für Katbelastung
+CONSTANT,KATBSH_0_A,DKATLRS,0x1BC2C,0x1BC90,-100,1x1,1,1,mg/s,5.2083,5.2083,16.4931,16.4931,11.2847,11.2847,,Offset für Lambdaregelung leicht im fetten Bereich
+CONSTANT,NDKTSO_0_A,DKATLRS,0x1BC2E,0x1BC92,-100,1x1,1,1,Upm,960.0,960.0,2800.0,2800.0,1840.0,1840.0,,Obere Drehzahlgrenze für DKAT-aktiv
+CONSTANT,NDKTSO_1_A,DKATLRS,0x1BC2F,0x1BC93,-100,1x1,1,1,Upm,2920.0,2920.0,3200.0,3200.0,280.0,280.0,,Obere Drehzahlgrenze für DKAT-aktiv
+CONSTANT,NDKTSOT_0_A,DKATLRS,0x1BC30,0x1BC94,-100,1x1,1,1,Upm,960.0,960.0,2200.0,2200.0,1240.0,1240.0,,Obere Drehzahlgrenze für Funktionsanforderung
+CONSTANT,NDKTSU_0_A,DKATLRS,0x1BC32,0x1BC96,-100,1x1,1,1,Upm,640.0,640.0,1520.0,1520.0,880.0,880.0,,untere Drehzahlgrenze für DKAT-aktiv
+CONSTANT,NDKTSU_1_A,DKATLRS,0x1BC33,0x1BC97,-100,1x1,1,1,Upm,1600.0,1600.0,1800.0,1800.0,200.0,200.0,,untere Drehzahlgrenze für DKAT-aktiv
+CONSTANT,NDKTSUT_0_A,DKATLRS,0x1BC34,0x1BC98,-100,1x1,1,1,Upm,640.0,640.0,1800.0,1800.0,1160.0,1160.0,,Untere Drehzahlgrenze für Funktionsanforderung
+CONSTANT,RLDKTOT_0_A,DKATLRS,0x1BC36,0x1BC9A,-100,1x1,1,1,%,38.25,38.25,24.75,24.75,-13.5,-13.5,,Obere Lastgrenze für Funktionsanforderung
+CONSTANT,TMAXKAT_0_A,DKATLRS,0x1BC3A,0x1BC9E,-100,1x1,1,1,Grad C,620.0,620.0,600.0,600.0,-20.0,-20.0,,maximale Kat-Temperatur für Kat-diagnose
+CONSTANT,TMINKAT_0_A,DKATLRS,0x1BC3C,0x1BCA0,-100,1x1,1,1,Grad C,400.0,400.0,460.0,460.0,60.0,60.0,,Minimale Kat-Temperatur für Überwachung
+CONSTANT,TMNKATT_0_A,DKATLRS,0x1BC3E,0x1BCA2,-100,1x1,1,1,Grad C,400.0,400.0,440.0,440.0,40.0,40.0,,Minimale Kat-Temperatur für Überwachung bei Testerbetrieb
+CONSTANT,TMNKATT_1_A,DKATLRS,0x1BC3F,0x1BCA3,-100,1x1,1,1,Grad C,450.0,450.0,400.0,400.0,-50.0,-50.0,,Minimale Kat-Temperatur für Überwachung bei Testerbetrieb
+CONSTANT,ZDKTBD_0_A,DKATLRS,0x1BC44,0x1BCA8,-100,1x1,1,1,s,15.0,15.0,16.0,16.0,1.0,1.0,,Zeitkonstante der Differenzierer für FR-Wechselanteil
+CONSTANT,SDLAOF,DLSU,0x1BC5E,0x1BCC2,-100,1x1,1,1,-,0.0203,0.0203,1.0158,1.0158,0.9955,0.9955,,Schwelle delta Lambda Offset Regler hinter Kat
+CONSTANT,PVDKMN,GGDSAS,0x1BF68,0x1BF6A,-2,1x1,1,1,hPa,25.0003,25.0003,27.5004,27.5004,2.5,2.5,,pvdk min. Schwelle für Fehlererkennung Ladedrucksensor
+TABLE,PVDKMX,GGDSAS,0x1BF74,0x1BF76,-2,1x4,3,4,hPa,23.555,68.7509,23.555,75.626,0.0,8.5939,X軸ブレークポイント変更あり,Ladedruckgrenze für Diagnose max. Fehler
+CONSTANT,PVDKPSMX,GGDSAS,0x1BF7C,0x1BF7E,-2,1x1,1,1,hPa,51.7585,51.7585,62.6571,62.6571,10.8986,10.8986,,max. Abweichung von Saugrohrdruck und Druck vor Drosselklappe
+CONSTANT,MLMAX,BGRML,0x1BF7E,0x1BF80,-2,1x1,1,1,kg/h,152.0,152.0,183.9,183.9,31.9,31.9,,Maximaler Luftfluß für die Lastberechnung nach SAE J1979
+CONSTANT,SAFK1,DLSSA,0x1BF80,0x1BF82,-2,1x1,1,1,-,0.0248,0.0248,0.03,0.03,0.0052,0.0052,,Filterkonstante 1 für Lambdasonden-Signalausgabe
+CONSTANT,TWDLSSA,DLSSA,0x1BF82,0x1BF84,-2,1x1,1,1,s,87.7,87.7,106.1,106.1,18.4,18.4,,Mindestprüfzeit für DLSSA-Extremwertbestimmung
+CONSTANT,FRKAP_0_A,ESGRU,0x1BF84,0x1BF86,-2,1x1,1,1,-,0.4063,0.4063,1.4298,1.4298,1.0235,1.0235,,Faktor relative Kraftstoffmasse für Applikation
+CONSTANT,FRKAP_1_A,ESGRU,0x1BF85,0x1BF87,-2,1x1,1,1,-,0.0547,0.0547,0.0625,0.0625,0.0078,0.0078,,Faktor relative Kraftstoffmasse für Applikation
+TABLE,KFWWNS,ESNST,0x1BFA0,0x1BFA2,-2,8x8,47,64,-,0.0,1.9923,0.0,1.672,-1.7892,1.1329,X軸ブレークポイント変更あり / Y軸ブレークポイント変更あり,Wiederholstartzeitfaktor
+TABLE,KFMLDMX,DHFM,0x1BF56,0x1C57A,-1572,8x8,49,64,kg/h,50.0,710.8,50.0,1385.2,0.0,674.4,"隣接セル勾配急変 (純正比 4.7倍 @ row=0->1, col=6)",ML-Schwelle für B_maxflr-Diagnose HFM/HLM
+TABLE,LAMFA,LAMFAW,0x1CEAC,0x1CF2B,-127,15x6,6,90,-,0.9454,1.0001,0.8594,1.0001,-0.0859,0.0,,Lambda Fahrerwunsch
+CONSTANT,CWFA196,TKMWL,0x1DDBA,0x1DE3C,-130,1x1,1,1,,2051.0,2051.0,0.0,0.0,-2051.0,-2051.0,,Codewort Kurztripanforderungen Anzeigegruppe 196
+CONSTANT,CWFA196A,TKMWL,0x1DDBC,0x1DE3E,-130,1x1,1,1,,12304.0,12304.0,0.0,0.0,-12304.0,-12304.0,,Ergänzung Codewort Kurztripanforderungen Anzeigegruppe 196
+TABLE,KFLDIMX,LDRPID,0x1E7A2,0x1E824,-130,16x8,4,128,%,0.0,95.0,0.0,97.96,0.0,2.96,,Kennfeld LDR I-Reglerbegrenzung
+TABLE,KFLDRL,LDRPID,0x1E8F4,0x1E976,-130,16x10,11,160,%,0.0,95.0,0.0,95.0,0.0,15.77,"隣接セル勾配急変 (純正比 4.4倍 @ row=15, col=8->9)",KF zur Linearisierung Ladedruck=f(TV)
+TABLE,LDDIMNN,LDRPID,0x1EBFA,0x1EC7C,-130,1x8,8,8,%,100.0,100.0,3.0,5.0,-97.0,-95.0,,Sicherheitsabstand LDR I-Regler Begrenzung negativ
+CONSTANT,LDRQ0S,LDRPID,0x1EC1E,0x1ECA0,-130,1x1,1,1,%/100hPa,2.0,2.0,1.5,1.5,-0.5,-0.5,,Reglerparameter Q0 LDR-PID Regler im Stationärbetrieb
+TABLE,LDRQ1ST,LDRPID,0x1EC20,0x1ECA2,-130,1x16,2,16,%/100hPa,1.0,1.0,0.8,1.0,-0.2,0.0,,Reglerparameter Q1 PID-Regler im Stationärbetrieb (Integrationsbeiwert)
+CONSTANT,TVLDMX,LDRPID|LDTVMA,0x1EC5C,0x1ECDE,-130,1x1,1,1,%,100.0,100.0,95.0,95.0,-5.0,-5.0,,Obere Tastverhältnisbegrenzung für LDR
+TABLE,KFFKRXTM,LDRLMX,0x1EC71,0x1ECF3,-130,4x4,3,16,-,0.6016,1.0001,0.6016,1.0001,0.0,0.2031,,Faktor zur Korrektur von rlmax bei hoher Motortemperatur
+TABLE,KFFWLLDE,LDRLMX,0x1EE02,0x1EE84,-130,8x8,21,64,-,0.7884,1.0158,0.8003,1.0158,-0.004,0.0476,,Wichtungsfaktor für langsamen Ladedruckeingriff auf rlmax durch KR
+TABLE,KFLDHBN,LDRLMX,0x1EE94,0x1EF16,-130,8x8,64,64,-,1.0,2.2031,1.5,2.5938,0.2812,0.5781,,LDR-Höhenbegrenzung (max. Verdichterdruckverhältnis)
+TABLE,KFTARX,LDRLMX,0x1EED4,0x1EF56,-130,12x10,102,120,-,0.6111,1.0768,0.6984,1.0635,-0.1257,0.1635,,Kennfeld Maximalfuellung Tans Korrekturfaktor
+TABLE,KFTARXB,LDRLMX,0x1EF64,0x1F046,-226,12x10,110,120,-,0.6111,1.0768,0.6984,1.0635,-0.1257,0.1635,,Basiswerte Kennfeld Maximalfuellung Tans Korrekturfaktor
+TABLE,KFTARXZK,LDRLMX,0x1F054,0x1F136,-226,12x10,40,120,-,0.0005,1.5934,0.0005,2.0316,-0.1693,1.3942,,Kennfeld Maximalfuellung Tans Korrekturfaktor bei Dauerklopfen
+TABLE,LDRXN,LDRLMX,0x1F076,0x1F248,-466,1x16,13,16,%,90.0019,121.0104,90.0019,161.0191,0.0,47.8838,,Maximalfuellung LDR
+TABLE,LDRXNZK,LDRLMX,0x1F0B8,0x1F28A,-466,1x16,13,16,%,90.0019,120.0026,90.0019,161.0191,0.0,47.8838,,Maximalfuellung LDR bei Dauerklopfen
+TABLE,SWK108LDUW,LDRLMX,0x1F0B4,0x1F2BE,-522,1x8,3,8,Grad KW,720.0,4890.0,720.0,4890.0,0.0,202.125,,Stützstellenverteilung für Ladedruckregelung
+TABLE,SWK208LDUW,LDRLMX,0x1F0C6,0x1F2D0,-522,1x8,8,8,Grad KW,824.0625,944.0625,1019.0625,1288.125,195.0,383.0625,,Stützstellenverteilung für Ladedruckregelung
+CONSTANT,TKFTARX,LDRLMX,0x1F0D6,0x1F2E0,-522,1x1,1,1,s,4267.0,4267.0,5179.0,5179.0,912.0,912.0,,Verzögerungszeit frxta
+TABLE,TLKRLDAB,LDRLMX,0x1F0D8,0x1F2E2,-522,1x8,3,8,s,328.0,328.0,164.0,328.0,-164.0,0.0,,Zeitkonstante für langsame LDR-Absenkung
+TABLE,TSKRLDAB,LDRLMX,0x1F0F8,0x1F302,-522,1x8,1,8,s,10923.0,10923.0,5461.0,10923.0,-5462.0,0.0,,Zeitkonstante für schnelle LDR-Absenkung
+TABLE,FVPDKLDUS,DLDR,0x1F11E,0x1F328,-522,1x5,3,5,-,0.0,0.5078,0.0,0.4063,-0.1016,0.0,,Untere Schwelle für Leck vor Drosselklappe Erkennung im Leerlauf bei niedriger t
+TABLE,KFDLULS,DLDR,0x1F135,0x1F33F,-522,8x8,64,64,hPa,400.0,1000.0,1275.0,1275.0,275.0,875.0,0xFF/MAX塗りつぶし (64/64 セル = 最大値張り付き・監視/診断無効化の疑い),Delta Druck für Überladeschutzdiagnose
+TABLE,KFVPDKLD,DLDR,0x1F18D,0x1F397,-522,10x12,120,120,-,0.125,1.0625,2.0,2.0,0.9375,1.875,,Max. zulässiges Druckverhältnis DK für ldra Diagnose
+CONSTANT,SSRLKVDK,DLDR,0x1F20A,0x1F414,-522,1x1,1,1,-,0.1049,0.1049,0.5243,0.5243,0.4194,0.4194,,Schwelle Spülrate Tankentl. zur Aktivierung der Leckerkennungsdiagnose Turbo
+CONSTANT,VMAXNB,BGVMAX,0x1FA3E,0x1FAAC,-110,1x1,1,1,km/h,250.016,250.016,210.0134,210.0134,-40.0026,-40.0026,,Maximal zulässige Fahrzeuggeschwindigkeit im Normalbetrieb
