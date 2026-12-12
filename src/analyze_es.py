@@ -2,39 +2,40 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
-from typing import Any, Dict, List
-import xml.etree.ElementTree as ET
+from typing import Any, Dict, List, Optional, Sequence
 
+from align_xdf import align_rom_to_xdf
 from xdf_parser import parse_xdf, read_item_physical
 
 
-def fix_es_aligned_xdf(xdf_path: Path) -> None:
-    """Ensure relocated exact stock KFPED (0x161B4) and KFMLDMX (0x1BEBA) have exact addresses."""
-    tree = ET.parse(xdf_path)
-    root = tree.getroot()
-    for el in root.findall("XDFTABLE"):
-        t = (el.findtext("title") or "").strip()
-        if t == "KFPED":
-            el.find("XDFAXIS[@id='z']/EMBEDDEDDATA").attrib["mmedaddress"] = "0x161B4"
-        elif t == "KFMLDMX":
-            el.find("XDFAXIS[@id='y']/EMBEDDEDDATA").attrib["mmedaddress"] = "0x1BE9A"
-            el.find("XDFAXIS[@id='x']/EMBEDDEDDATA").attrib["mmedaddress"] = "0x1BEAA"
-            el.find("XDFAXIS[@id='z']/EMBEDDEDDATA").attrib["mmedaddress"] = "0x1BEBA"
-    tree.write(xdf_path, encoding="utf-8", xml_declaration=True)
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def generate_es_dashboard() -> None:
-    base = Path("/Users/amemiya/ecu-analyzer")
-    es = (base / "data" / "ES.bin").read_bytes()
-    hj = (base / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin").read_bytes()
+def generate_es_dashboard(
+    es_path: Optional[Path] = None,
+    hj_path: Optional[Path] = None,
+    es_xdf_path: Optional[Path] = None,
+    hj_xdf_path: Optional[Path] = None,
+    out_html_path: Optional[Path] = None,
+    realign: bool = False,
+) -> None:
+    es_bin = es_path or (ROOT / "data" / "ES.bin")
+    hj_bin = hj_path or (ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin")
+    es_xdf = es_xdf_path or (ROOT / "reports" / "06A906032ES_aligned.xdf")
+    hj_xdf = hj_xdf_path or (ROOT / "reports" / "06A906032HJ_EN_aligned.xdf")
+    out_html = out_html_path or (ROOT / "reports" / "es_dashboard.html")
 
-    es_xdf = base / "reports" / "06A906032ES_aligned.xdf"
-    fix_es_aligned_xdf(es_xdf)
+    if realign or not es_xdf.exists():
+        align_rom_to_xdf(es_bin, es_xdf, base_xdf_arg="auto", max_shift=2400, verify=True)
+
+    es = es_bin.read_bytes()
+    hj = hj_bin.read_bytes()
 
     es_items, _ = parse_xdf(es_xdf)
-    hj_items, _ = parse_xdf(base / "reports" / "06A906032HJ_EN_aligned.xdf")
+    hj_items, _ = parse_xdf(hj_xdf)
     es_by_t = {it.title: it for it in es_items}
     hj_by_t = {it.title: it for it in hj_items}
 
@@ -117,7 +118,7 @@ def generate_es_dashboard() -> None:
         )
 
     payload_json = json.dumps({"tables": entries}, ensure_ascii=False)
-    out_html = base / "reports" / "es_dashboard.html"
+    out_html.parent.mkdir(parents=True, exist_ok=True)
     out_html.write_text(
         f"""<!DOCTYPE html>
 <html lang="ja">
@@ -226,5 +227,31 @@ render();
     print(f"Wrote {out_html} with {len(entries)} interactive maps.")
 
 
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate vs-stock HTML dashboard for 06A906032ES (Stage 1).")
+    parser.add_argument("--rom", type=Path, default=ROOT / "data" / "ES.bin", help="Target ES .bin")
+    parser.add_argument(
+        "--stock",
+        type=Path,
+        default=ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin",
+        help="Reference stock .bin",
+    )
+    parser.add_argument("--es-xdf", type=Path, default=ROOT / "reports" / "06A906032ES_aligned.xdf")
+    parser.add_argument("--stock-xdf", type=Path, default=ROOT / "reports" / "06A906032HJ_EN_aligned.xdf")
+    parser.add_argument("--out-html", type=Path, default=ROOT / "reports" / "es_dashboard.html")
+    parser.add_argument("--realign", action="store_true", help="Re-run C167+Viterbi XDF alignment before generating")
+    args = parser.parse_args(argv)
+
+    generate_es_dashboard(
+        es_path=args.rom,
+        hj_path=args.stock,
+        es_xdf_path=args.es_xdf,
+        hj_xdf_path=args.stock_xdf,
+        out_html_path=args.out_html,
+        realign=args.realign,
+    )
+    return 0
+
+
 if __name__ == "__main__":
-    generate_es_dashboard()
+    raise SystemExit(main())

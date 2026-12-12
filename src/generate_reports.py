@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import html
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Sequence
 
 from diff_analyzer import analyze_roms
 from xdf_parser import read_item_physical
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 PRIORITY_UNCHANGED_WATCHLIST = [
@@ -87,7 +91,13 @@ def write_csv(summary: Dict[str, Any], out_csv: Path) -> None:
             )
 
 
-def build_html_dashboard(res: Dict[str, Any], out_html: Path) -> None:
+def build_html_dashboard(
+    res: Dict[str, Any],
+    out_html: Path,
+    stock_label: str = "06A906032HJ (SW 362287 Stock)",
+    mod_label: str = "06A906032EN rom1.bin (SW 363089 Remap)",
+    xdf_label: str = "06A906032HN.xdf (C167 + Viterbi Aligned)",
+) -> None:
     summary = res["summary"]
     items_by_title = res["items_by_title"]
     stock_buf = res["stock_buf"]
@@ -139,9 +149,9 @@ def build_html_dashboard(res: Dict[str, Any], out_html: Path) -> None:
 
     payload = {
         "meta": {
-            "stock_name": "06A906032HJ (SW 362287 Stock)",
-            "mod_name": "06A906032EN rom1.bin (SW 363089 Remap)",
-            "xdf_name": "06A906032HN.xdf (C167 + Viterbi Aligned)",
+            "stock_name": stock_label,
+            "mod_name": mod_label,
+            "xdf_name": xdf_label,
             "total_unique": summary["total_unique_xdf_items"],
             "total_diff_bytes": summary["total_diff_bytes_1mb"],
             "mapped_diff_bytes": summary["xdf_covered_diff_bytes"],
@@ -496,17 +506,66 @@ init();
     out_html.write_text(html_doc, encoding="utf-8")
 
 
-if __name__ == "__main__":
-    base = Path("/Users/amemiya/ecu-analyzer")
-    reports_dir = base / "reports"
-    res = analyze_roms(
-        xdf_path=base / "data" / "06A906032HN.xdf",
-        stock_path=base / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin",
-        mod_path=base / "data" / "rom1.bin",
-        reports_dir=reports_dir,
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    default_stock = ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin"
+    default_mod = ROOT / "data" / "rom1.bin"
+    default_xdf = ROOT / "data" / "06A906032HN.xdf"
+    default_reports = ROOT / "reports"
+
+    parser = argparse.ArgumentParser(
+        description="Generate CSV, JSON, and interactive HTML diff dashboard for Bosch ME7.5 ROMs."
     )
-    write_csv(res["summary"], reports_dir / "changed_items.csv")
-    build_html_dashboard(res, reports_dir / "diff_dashboard.html")
+    parser.add_argument("--stock", type=Path, default=default_stock, help="Reference stock .bin")
+    parser.add_argument("--mod", type=Path, default=default_mod, help="Target / modified .bin")
+    parser.add_argument("--xdf", type=Path, default=default_xdf, help="Base or stock-aligned .xdf")
+    parser.add_argument(
+        "--prealigned",
+        action="store_true",
+        help="Treat --xdf as already aligned to --stock (skip Viterbi alignment)",
+    )
+    parser.add_argument(
+        "--mod-xdf",
+        type=Path,
+        default=None,
+        help="Optional pre-aligned .xdf for --mod when comparing across different software builds",
+    )
+    parser.add_argument(
+        "--aligned-xdf-out",
+        type=Path,
+        default=None,
+        help="Optional output path for aligned .xdf (never overwrites existing XDFs unless requested)",
+    )
+    parser.add_argument("--out-dir", type=Path, default=default_reports, help="Output directory for reports")
+    parser.add_argument("--csv-name", default="changed_items.csv", help="Output CSV filename")
+    parser.add_argument("--html-name", default="diff_dashboard.html", help="Output HTML filename")
+    parser.add_argument("--json-name", default="diff_summary.json", help="Output JSON filename")
+    args = parser.parse_args(argv)
+
+    reports_dir = args.out_dir
+    reports_dir.mkdir(parents=True, exist_ok=True)
+
+    # Preserve default HJ/EN XDF export only when running with the default HJ stock + HN XDF inputs
+    aligned_xdf_out = args.aligned_xdf_out
+    if (
+        aligned_xdf_out is None
+        and not args.prealigned
+        and args.stock.resolve() == default_stock.resolve()
+        and args.xdf.resolve() == default_xdf.resolve()
+    ):
+        aligned_xdf_out = reports_dir / "06A906032HJ_EN_aligned.xdf"
+
+    res = analyze_roms(
+        xdf_path=args.xdf,
+        stock_path=args.stock,
+        mod_path=args.mod,
+        reports_dir=reports_dir,
+        aligned_xdf_out=aligned_xdf_out,
+        prealigned_xdf=args.prealigned,
+        mod_xdf_path=args.mod_xdf,
+        out_json_path=reports_dir / args.json_name,
+    )
+    write_csv(res["summary"], reports_dir / args.csv_name)
+    build_html_dashboard(res, reports_dir / args.html_name)
     s = res["summary"]
     print(
         f"Generated reports in {reports_dir}: "
@@ -514,3 +573,8 @@ if __name__ == "__main__":
         f"({s['changed_tables_count']} tables, {s['changed_constants_count']} constants), "
         f"mapped_bytes={s['xdf_covered_diff_bytes']}/{s['total_diff_bytes_1mb']}"
     )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

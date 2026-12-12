@@ -1,0 +1,2 @@
+# Optional accelerator for C167 Viterbi XDF alignment (c167_aligner.py also includes a pure-Python stdlib fallback)
+numpy>=1.24

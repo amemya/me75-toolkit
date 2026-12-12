@@ -3,7 +3,7 @@
   <XDFHEADER>
     <fileversion>Version 1</fileversion>
     <deftitle>maps</deftitle>
-    <description>Aligned from 06A906032HN.xdf to 06A906032HJ / 06A906032EN via C167+Viterbi DP</description>
+    <description>Aligned from 06A906032HN.xdf to Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin via C167+Viterbi DP</description>
     <author>mesim translator</author>
     <baseoffset>0</baseoffset>
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -7348,7 +7348,7 @@
     <description>Tmot-abhängiger Laufunruhe-Referenz-Korrekturwert</description>
     <CATEGORYMEM index="0" category="157" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x10139" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1007D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Grad C</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -34450,7 +34450,7 @@
     <description>Kennfeld für Offset-Toleranz in Abhängigkeit vom zulässigen Moment</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -34492,7 +34492,7 @@
     <description>Kennfeld für zulässiges Moment aus der Pedalstellung in der Funktionsüberwachg</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -34534,7 +34534,7 @@
     <description>Kennfeld für zul. Moment aus Pedalstellung bei kaltem Motor</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -85926,7 +85926,7 @@
     <description>ML-Schwelle für B_minflr-Diagnose HFM/HLM</description>
     <CATEGORYMEM index="0" category="133" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C4B4" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BEA2" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>U/min</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -85939,7 +85939,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C4A4" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE92" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>% DK</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -85951,7 +85951,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C4C4" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BEB2" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" />
       <units>kg/h</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
@@ -94416,7 +94416,7 @@
     <description>Faktor für Ladedruckeingriff auf Overboostwert durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F2B6" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15E90" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94458,7 +94458,7 @@
     <description>Faktor für langsamen Ladedruckeingriff auf rlmax durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F212" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15E6C" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94500,7 +94500,7 @@
     <description>Faktor für schnellen LDR-Eingriff(Absenkung)</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F2B6" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15E7E" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94542,7 +94542,7 @@
     <description>Wichtungsfaktor für langsamen Ladedruckeingriff auf rlmax durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F212" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15E6C" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>

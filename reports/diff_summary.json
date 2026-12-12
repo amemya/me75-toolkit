@@ -1,5 +1,6 @@
 {
   "rom_size_bytes": 1048576,
+  "cross_software_mode": false,
   "total_unique_xdf_items": 4359,
   "alignment_segments_count": 138,
   "total_diff_bytes_1mb": 1934,
@@ -16439,23 +16440,23 @@
       "anomalies": [],
       "x_axis_stock": [
         1.5,
-        975.0,
-        1275.0,
-        1500.0,
-        1875.0,
-        2250.0,
-        3000.0,
-        3750.0
+        2.25,
+        3.0,
+        3.75,
+        4.5,
+        5.25,
+        6.0,
+        6.75
       ],
       "x_axis_mod": [
         1.5,
-        975.0,
-        1275.0,
-        1500.0,
-        1875.0,
-        2250.0,
-        3000.0,
-        3750.0
+        2.25,
+        3.0,
+        3.75,
+        4.5,
+        5.25,
+        6.0,
+        6.75
       ],
       "x_units": "Grad KW",
       "y_axis_stock": [

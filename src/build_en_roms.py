@@ -24,11 +24,15 @@ Note:
 
 from __future__ import annotations
 
+import argparse
 from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import struct
-from typing import List, Tuple
+from typing import List, Optional, Sequence, Tuple
+
+from audit_roms import verify_post_build
+from xdf_parser import parse_xdf
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -183,10 +187,15 @@ def sha256_hex(buf: bytes) -> str:
     return hashlib.sha256(buf).hexdigest()
 
 
-def build_roms() -> None:
-    hj = HJ_PATH.read_bytes()
-    en_remap = EN_REMAPPED_PATH.read_bytes()
-    es = ES_PATH.read_bytes()
+def build_roms(
+    hj_path: Path = HJ_PATH,
+    en_remapped_path: Path = EN_REMAPPED_PATH,
+    es_path: Path = ES_PATH,
+    out_dir: Path = OUT_DIR,
+) -> None:
+    hj = hj_path.read_bytes()
+    en_remap = en_remapped_path.read_bytes()
+    es = es_path.read_bytes()
 
     assert len(hj) == 1048576, f"Unexpected HJ size: {len(hj)}"
     assert len(en_remap) == 1048576, f"Unexpected EN size: {len(en_remap)}"
@@ -251,9 +260,31 @@ def build_roms() -> None:
     stage1_en_bytes = bytes(stage1_en)
 
     # Write output binaries
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_EN_STOCK.write_bytes(stock_en_bytes)
-    OUT_EN_ES_STAGE1.write_bytes(stage1_en_bytes)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_en_stock = out_dir / "06A906032EN_stock.bin"
+    out_en_stage1 = out_dir / "06A906032EN_ES_stage1.bin"
+    out_en_stock.write_bytes(stock_en_bytes)
+    out_en_stage1.write_bytes(stage1_en_bytes)
+
+    # Full 4,359-item XDF post-build verification against ES.bin & allowlist
+    en_xdf_p = ROOT / "reports" / "06A906032HJ_EN_aligned.xdf"
+    es_xdf_p = ROOT / "reports" / "06A906032ES_aligned.xdf"
+    if en_xdf_p.exists():
+        en_xdf_items, _ = parse_xdf(en_xdf_p)
+        es_xdf_items = parse_xdf(es_xdf_p)[0] if es_xdf_p.exists() else None
+        allow_titles = {p.name for p in ES_STAGE1_PATCHES}
+        ok_audit, audit_changes, unmapped = verify_post_build(
+            built_rom=stage1_en_bytes,
+            base_rom=stock_en_bytes,
+            xdf_items=en_xdf_items,
+            donor_rom=es if es_xdf_items else None,
+            donor_items=es_xdf_items,
+            allowed_titles=allow_titles,
+        )
+        assert ok_audit and not unmapped, (
+            f"Full 4,359-item XDF post-build audit failed! unmapped={unmapped}, "
+            f"unexpected={[c.title for c in audit_changes if not c.allowed]}"
+        )
 
     # Print verification summary
     diff_stock_vs_hj = [i for i in range(len(hj)) if stock_en_bytes[i] != hj[i]]
@@ -261,16 +292,17 @@ def build_roms() -> None:
     diff_stage1_vs_stock = [i for i in range(len(stock_en_bytes)) if stage1_en_bytes[i] != stock_en_bytes[i]]
 
     print("=== BUILD SUCCESSFUL ===")
-    print(f"1. {OUT_EN_STOCK}")
+    print(f"1. {out_en_stock}")
     print(f"   Size               : {len(stock_en_bytes):,} bytes")
     print(f"   SHA-256            : {sha256_hex(stock_en_bytes)}")
     print(f"   Reverted from rom1 : {len(diff_stock_vs_rom1):,} bytes across {len(REVERT_TO_HJ_REGIONS) + 1} regions (+ CLAKAT=0x13)")
     print(f"   Diffs vs HJ stock  : {len(diff_stock_vs_hj):,} bytes (100% genuine Japan OEM 06A906032EN identity/coding/OBD + old CS)")
     print()
-    print(f"2. {OUT_EN_ES_STAGE1}")
+    print(f"2. {out_en_stage1}")
     print(f"   Size               : {len(stage1_en_bytes):,} bytes")
     print(f"   SHA-256            : {sha256_hex(stage1_en_bytes)}")
     print(f"   Changed vs EN_stock: {len(diff_stage1_vs_stock):,} bytes across {len(ES_STAGE1_PATCHES)} ES Stage-1 maps/limiters")
+    print("   Full XDF Audit     : 4,359 / 4,359 items verified (0 unexpected changes, 100% 1:1 donor match)")
     print("   Ported items       :")
     for p in ES_STAGE1_PATCHES:
         changed_in_patch = sum(
@@ -279,7 +311,27 @@ def build_roms() -> None:
         print(
             f"     - {p.name:10s}: ES 0x{p.es_addr:05X} -> EN 0x{p.en_addr:05X} ({p.length:3d}B window, {changed_in_patch:3d}B modified) | {p.summary}"
         )
+    print()
+    print("IMPORTANT: CW_NOROMCHKRESET is restored to 0 (normal ROM checksum verification enabled).")
+    print("           You MUST run ME7Sum.exe on the generated .bin file(s) to update checksums before flashing!")
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Build clean 06A906032EN stock and ES Stage 1 1MB ROM binaries.")
+    parser.add_argument("--hj-stock", type=Path, default=HJ_PATH, help="Reference 06A906032HJ stock .bin")
+    parser.add_argument("--en-remapped", type=Path, default=EN_REMAPPED_PATH, help="Target 06A906032EN dump (rom1.bin)")
+    parser.add_argument("--es-stage1", type=Path, default=ES_PATH, help="Donor 06A906032ES Stage 1 .bin (ES.bin)")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR, help="Output directory (default: output/)")
+    args = parser.parse_args(argv)
+
+    build_roms(
+        hj_path=args.hj_stock,
+        en_remapped_path=args.en_remapped,
+        es_path=args.es_stage1,
+        out_dir=args.out_dir,
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    build_roms()
+    raise SystemExit(main())

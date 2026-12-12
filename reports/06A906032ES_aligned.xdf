@@ -3,7 +3,7 @@
   <XDFHEADER>
     <fileversion>Version 1</fileversion>
     <deftitle>maps</deftitle>
-    <description>Aligned from 06A906032HN.xdf to 06A906032HJ / 06A906032EN via C167+Viterbi DP</description>
+    <description>Aligned from 06A906032HJ_EN_aligned.xdf to ES.bin via C167+Viterbi DP</description>
     <author>mesim translator</author>
     <baseoffset>0</baseoffset>
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -7348,7 +7348,7 @@
     <description>Tmot-abhängiger Laufunruhe-Referenz-Korrekturwert</description>
     <CATEGORYMEM index="0" category="157" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x10141" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1007C" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Grad C</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -34450,7 +34450,7 @@
     <description>Kennfeld für Offset-Toleranz in Abhängigkeit vom zulässigen Moment</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -34492,7 +34492,7 @@
     <description>Kennfeld für zulässiges Moment aus der Pedalstellung in der Funktionsüberwachg</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -34534,7 +34534,7 @@
     <description>Kennfeld für zul. Moment aus Pedalstellung bei kaltem Motor</description>
     <CATEGORYMEM index="0" category="309" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x14086" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1407D" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Upm</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -84578,7 +84578,7 @@
     <description>Zeitkonstante für langsame Massenstromadaption</description>
     <CATEGORYMEM index="0" category="32" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B8E4" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B8FE" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>-</units>
       <indexcount>8</indexcount>
       <decimalpl>5</decimalpl>
@@ -84605,7 +84605,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B8F4" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B90E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>s</units>
       <decimalpl>0</decimalpl>
       <min>0.000000</min>
@@ -84620,7 +84620,7 @@
     <title>DPDSVLU</title>
     <description>Delta Druckwert für Signalvergleich Ladedruck mit Umgebungsdruck</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B904" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B91E" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84634,7 +84634,7 @@
     <description>Differenzdruck pu-pvdk</description>
     <CATEGORYMEM index="0" category="197" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B908" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B922" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>kg/h</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -84660,7 +84660,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B918" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B932" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>hPa</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
@@ -84675,7 +84675,7 @@
     <title>DSUGRAD</title>
     <description>Gradient für Drucksensor Umgebung</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B928" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B942" mmedelementsizebits="16" />
     <units>hPa/V</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84688,7 +84688,7 @@
     <title>DSUOFS</title>
     <description>Offset Drucksensor Umgebung</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B92A" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B944" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84701,7 +84701,7 @@
     <title>PUE</title>
     <description>Ersatzwert für Umgebungsdruck</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B92C" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B946" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84714,7 +84714,7 @@
     <title>PUMN</title>
     <description>Umgebungsdruckbegrenzung minimal</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B92E" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B948" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84727,7 +84727,7 @@
     <title>PUMX</title>
     <description>Umgebungsdruckbegrenzung maximal</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B930" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94A" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84740,7 +84740,7 @@
     <title>PUSPSMX</title>
     <description>max. Abweichung von Umgebungsdruck und Saugrohrdruck</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B932" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94C" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84753,7 +84753,7 @@
     <title>PVDKMN</title>
     <description>pvdk min. Schwelle für Fehlererkennung Ladedrucksensor</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B934" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94E" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84767,7 +84767,7 @@
     <description>Ladedruckgrenze für Diagnose max. Fehler</description>
     <CATEGORYMEM index="0" category="197" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B938" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B952" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>U/min</units>
       <indexcount>4</indexcount>
       <decimalpl>1</decimalpl>
@@ -84794,7 +84794,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B940" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B95A" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" />
       <units>hPa</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
@@ -84809,7 +84809,7 @@
     <title>PVDKPSMX</title>
     <description>max. Abweichung von Saugrohrdruck und Druck vor Drosselklappe</description>
     <CATEGORYMEM index="0" category="197" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B948" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B962" mmedelementsizebits="16" />
     <units>hPa</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84822,7 +84822,7 @@
     <title>MLMAX</title>
     <description>Maximaler Luftfluß für die Lastberechnung nach SAE J1979</description>
     <CATEGORYMEM index="0" category="38" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94A" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B964" mmedelementsizebits="16" />
     <units>kg/h</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84835,7 +84835,7 @@
     <title>SAFK1</title>
     <description>Filterkonstante 1 für Lambdasonden-Signalausgabe</description>
     <CATEGORYMEM index="0" category="153" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94C" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B966" mmedelementsizebits="16" />
     <units>-</units>
     <decimalpl>6</decimalpl>
     <datatype>0</datatype>
@@ -84849,7 +84849,7 @@
     <title>TWDLSSA</title>
     <description>Mindestprüfzeit für DLSSA-Extremwertbestimmung</description>
     <CATEGORYMEM index="0" category="153" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B94E" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B968" mmedelementsizebits="16" />
     <units>s</units>
     <datatype>0</datatype>
     <unittype>0</unittype>
@@ -84862,7 +84862,7 @@
     <title>FRKAP_0_A</title>
     <description>Faktor relative Kraftstoffmasse für Applikation</description>
     <CATEGORYMEM index="0" category="178" />
-    <EMBEDDEDDATA mmedaddress="0x1B950" mmedelementsizebits="8" />
+    <EMBEDDEDDATA mmedaddress="0x1B96A" mmedelementsizebits="8" />
     <units>-</units>
     <decimalpl>4</decimalpl>
     <datatype>0</datatype>
@@ -84876,7 +84876,7 @@
     <title>FRKAP_1_A</title>
     <description>Faktor relative Kraftstoffmasse für Applikation</description>
     <CATEGORYMEM index="0" category="178" />
-    <EMBEDDEDDATA mmedaddress="0x1B951" mmedelementsizebits="8" />
+    <EMBEDDEDDATA mmedaddress="0x1B96B" mmedelementsizebits="8" />
     <units>-</units>
     <decimalpl>4</decimalpl>
     <datatype>0</datatype>
@@ -84891,7 +84891,7 @@
     <description>Wiederholstartzeitfaktor</description>
     <CATEGORYMEM index="0" category="179" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1B964" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1B965" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <units>Grad C</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -84903,7 +84903,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B954" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B955" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>s</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -84916,7 +84916,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedaddress="0x1B96C" mmedelementsizebits="8" mmedrowcount="8" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedaddress="0x1B96D" mmedelementsizebits="8" mmedrowcount="8" mmedcolcount="8" />
       <units>-</units>
       <decimalpl>4</decimalpl>
       <min>0.000000</min>
@@ -85181,7 +85181,7 @@
     <description>Geschwindigkeits-Offset für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA28" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9E4" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <indexcount>8</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -85192,7 +85192,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA1C" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9D8" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>km/h</units>
       <indexcount>6</indexcount>
       <decimalpl>3</decimalpl>
@@ -85205,7 +85205,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA38" mmedelementsizebits="16" mmedrowcount="6" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9F4" mmedelementsizebits="16" mmedrowcount="6" mmedcolcount="8" />
       <units>km/h</units>
       <decimalpl>3</decimalpl>
       <min>0.000000</min>
@@ -85219,6 +85219,88 @@
   <XDFTABLE uniqueid="0x0" flags="0x0">
     <title>KKFFGRGA_0_A</title>
     <description>Verstärkungsfaktor bei Konstantfahrt für FGR-Regler</description>
+    <CATEGORYMEM index="0" category="188" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA56" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="0.100000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
+      <units>-</units>
+      <indexcount>1</indexcount>
+      <decimalpl>0</decimalpl>
+      <outputtype>2</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <units>%/(km/h)</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="0.048828 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x0" flags="0x0">
+    <title>KKFFGRGA_1_A</title>
+    <description>Verstärkungsfaktor bei Konstantfahrt für FGR-Regler</description>
+    <CATEGORYMEM index="0" category="188" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA78" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="0.100000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
+      <units>-</units>
+      <indexcount>1</indexcount>
+      <decimalpl>0</decimalpl>
+      <outputtype>2</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA88" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <units>%/(km/h)</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="0.048828 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x0" flags="0x0">
+    <title>KRAFGRGA_0_A</title>
+    <description>Verstärkungsfaktor bei Rampe für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BA9A" mmedelementsizebits="16" mmedmajorstridebits="16" />
@@ -85258,8 +85340,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>KKFFGRGA_1_A</title>
-    <description>Verstärkungsfaktor bei Konstantfahrt für FGR-Regler</description>
+    <title>KRAFGRGA_1_A</title>
+    <description>Verstärkungsfaktor bei Rampe für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BABC" mmedelementsizebits="16" mmedmajorstridebits="16" />
@@ -85298,93 +85380,11 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>KRAFGRGA_0_A</title>
-    <description>Verstärkungsfaktor bei Rampe für FGR-Regler</description>
-    <CATEGORYMEM index="0" category="188" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BADE" mmedelementsizebits="16" mmedmajorstridebits="16" />
-      <indexcount>8</indexcount>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="0.100000 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
-      <units>-</units>
-      <indexcount>1</indexcount>
-      <decimalpl>0</decimalpl>
-      <outputtype>2</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BAEE" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
-      <units>%/(km/h)</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="0.048828 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>KRAFGRGA_1_A</title>
-    <description>Verstärkungsfaktor bei Rampe für FGR-Regler</description>
-    <CATEGORYMEM index="0" category="188" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB00" mmedelementsizebits="16" mmedmajorstridebits="16" />
-      <indexcount>8</indexcount>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="0.100000 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
-      <units>-</units>
-      <indexcount>1</indexcount>
-      <decimalpl>0</decimalpl>
-      <outputtype>2</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB10" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
-      <units>%/(km/h)</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="0.048828 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
   <XDFCONSTANT uniqueid="0x0">
     <title>MRFGRLL</title>
     <description>Schwelle relatives Moment vom Fahrgeschwindigkeitsregler für Erkennung Leerlauf</description>
     <CATEGORYMEM index="0" category="188" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB20" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BADC" mmedelementsizebits="16" />
     <units>%</units>
     <decimalpl>3</decimalpl>
     <datatype>0</datatype>
@@ -85398,7 +85398,7 @@
     <title>MRFGRMAX</title>
     <description>Maximalwert für relatives Moment aus FGR</description>
     <CATEGORYMEM index="0" category="187" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB22" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BADE" mmedelementsizebits="16" />
     <units>%</units>
     <decimalpl>3</decimalpl>
     <datatype>0</datatype>
@@ -85412,7 +85412,7 @@
     <title>MRFGRMAX</title>
     <description>Maximalwert für relatives Moment aus FGR</description>
     <CATEGORYMEM index="0" category="188" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB22" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BADE" mmedelementsizebits="16" />
     <units>%</units>
     <decimalpl>3</decimalpl>
     <datatype>0</datatype>
@@ -85426,7 +85426,7 @@
     <title>MRFGRSTA</title>
     <description>Startwert für Relatives Moment bei Aktivierung FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB24" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BAE0" mmedelementsizebits="16" />
     <units>%</units>
     <decimalpl>3</decimalpl>
     <datatype>0</datatype>
@@ -85441,7 +85441,7 @@
     <description>Doppelte Nennerzeitkonstante für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB28" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BAE4" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad C</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -85468,7 +85468,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB38" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BAF4" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>s</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
@@ -85484,7 +85484,93 @@
     <description>Doppelte Nennerzeitkonstante für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BB4A" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BB06" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <units>km/h</units>
+      <indexcount>8</indexcount>
+      <decimalpl>3</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="0.007813 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
+      <units>-</units>
+      <indexcount>1</indexcount>
+      <decimalpl>0</decimalpl>
+      <outputtype>2</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB16" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <units>s</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="0.020000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x0" flags="0x0">
+    <title>TVLADV_0_A</title>
+    <description>Zeitkonstante für Integrator bei vlast-Berechnung</description>
+    <CATEGORYMEM index="0" category="188" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BB28" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <units>km/h</units>
+      <indexcount>8</indexcount>
+      <decimalpl>3</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="0.007813 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
+      <units>-</units>
+      <indexcount>1</indexcount>
+      <decimalpl>0</decimalpl>
+      <outputtype>2</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB38" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
+      <units>s</units>
+      <decimalpl>1</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x0" flags="0x0">
+    <title>TVLADV_1_A</title>
+    <description>Zeitkonstante für Integrator bei vlast-Berechnung</description>
+    <CATEGORYMEM index="0" category="188" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB4A" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>km/h</units>
       <indexcount>8</indexcount>
       <decimalpl>3</decimalpl>
@@ -85513,21 +85599,21 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB5A" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>s</units>
-      <decimalpl>2</decimalpl>
+      <decimalpl>1</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="0.020000 * X">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>TVLADV_0_A</title>
-    <description>Zeitkonstante für Integrator bei vlast-Berechnung</description>
+    <title>TZ2FGRGA_0_A</title>
+    <description>Doppelte Zählerzeitkonstante für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BB6C" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB6C" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>km/h</units>
       <indexcount>8</indexcount>
       <decimalpl>3</decimalpl>
@@ -85556,18 +85642,18 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB7C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>s</units>
-      <decimalpl>1</decimalpl>
+      <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="0.020000 * X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>TVLADV_1_A</title>
-    <description>Zeitkonstante für Integrator bei vlast-Berechnung</description>
+    <title>TZ2FGRGA_1_A</title>
+    <description>Doppelte Zählerzeitkonstante für FGR-Regler</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB8E" mmedelementsizebits="16" mmedmajorstridebits="16" />
@@ -85599,92 +85685,6 @@
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BB9E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
       <units>s</units>
-      <decimalpl>1</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>TZ2FGRGA_0_A</title>
-    <description>Doppelte Zählerzeitkonstante für FGR-Regler</description>
-    <CATEGORYMEM index="0" category="188" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC16" mmedelementsizebits="16" mmedmajorstridebits="16" />
-      <units>km/h</units>
-      <indexcount>8</indexcount>
-      <decimalpl>3</decimalpl>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="0.007813 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
-      <units>-</units>
-      <indexcount>1</indexcount>
-      <decimalpl>0</decimalpl>
-      <outputtype>2</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC26" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
-      <units>s</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
-      <outputtype>1</outputtype>
-      <MATH equation="0.020000 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-  </XDFTABLE>
-  <XDFTABLE uniqueid="0x0" flags="0x0">
-    <title>TZ2FGRGA_1_A</title>
-    <description>Doppelte Zählerzeitkonstante für FGR-Regler</description>
-    <CATEGORYMEM index="0" category="188" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC38" mmedelementsizebits="16" mmedmajorstridebits="16" />
-      <units>km/h</units>
-      <indexcount>8</indexcount>
-      <decimalpl>3</decimalpl>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="0.007813 * X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" />
-      <units>-</units>
-      <indexcount>1</indexcount>
-      <decimalpl>0</decimalpl>
-      <outputtype>2</outputtype>
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <LABEL index="0" value="" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC48" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" />
-      <units>s</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -85699,7 +85699,7 @@
     <description>Maximalwert für vlast_w</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC5A" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BBB0" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>km/h</units>
       <indexcount>6</indexcount>
       <decimalpl>3</decimalpl>
@@ -85726,7 +85726,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BBBC" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" />
       <units>km/h</units>
       <decimalpl>3</decimalpl>
       <min>0.000000</min>
@@ -85742,7 +85742,7 @@
     <description>Maximalwert für vlast_w</description>
     <CATEGORYMEM index="0" category="188" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC74" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BBCA" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>km/h</units>
       <indexcount>6</indexcount>
       <decimalpl>3</decimalpl>
@@ -85769,7 +85769,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC80" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BBD6" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" />
       <units>km/h</units>
       <decimalpl>3</decimalpl>
       <min>0.000000</min>
@@ -85785,7 +85785,7 @@
     <description>Inverses Pedalkennfeld für FGR-Betrieb</description>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BCB0" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC08" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>U/min</units>
       <indexcount>12</indexcount>
       <decimalpl>1</decimalpl>
@@ -85798,7 +85798,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC90" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BBE8" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>%</units>
       <indexcount>16</indexcount>
       <decimalpl>3</decimalpl>
@@ -85811,7 +85811,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BCC8" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="12" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BC20" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="12" />
       <units>%</units>
       <decimalpl>4</decimalpl>
       <min>0.000000</min>
@@ -85826,7 +85826,7 @@
     <title>TFWPFGR</title>
     <description>Filterzeitkonstante für Berechnung wpfgr_w</description>
     <CATEGORYMEM index="0" category="46" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE48" mmedelementsizebits="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDA0" mmedelementsizebits="16" />
     <units>s</units>
     <decimalpl>1</decimalpl>
     <datatype>0</datatype>
@@ -85841,7 +85841,7 @@
     <description>Rückgerechneter Pedalwert beim Beschleunigen mit FGR</description>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE4C" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDA4" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>hPa</units>
       <indexcount>16</indexcount>
       <embedinfo type="1" />
@@ -85867,7 +85867,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE6C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDC4" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="16" />
       <units>%</units>
       <decimalpl>4</decimalpl>
       <min>0.000000</min>
@@ -85883,7 +85883,7 @@
     <description>Wichtungsfaktor für minimale HFM-Luftmassen Schwelle in Abhängigkeit von d.Höhe</description>
     <CATEGORYMEM index="0" category="133" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE8E" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDE6" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>U/min</units>
       <indexcount>2</indexcount>
       <decimalpl>1</decimalpl>
@@ -85910,7 +85910,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE92" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDEA" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" />
       <units>-</units>
       <decimalpl>6</decimalpl>
       <min>0.000000</min>
@@ -85926,7 +85926,7 @@
     <description>ML-Schwelle für B_minflr-Diagnose HFM/HLM</description>
     <CATEGORYMEM index="0" category="133" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BEAA" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE06" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>U/min</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -85939,7 +85939,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BE9A" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1BDF6" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>% DK</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
@@ -85951,7 +85951,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BEBA" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BE16" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" />
       <units>kg/h</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
@@ -94416,7 +94416,7 @@
     <description>Faktor für Ladedruckeingriff auf Overboostwert durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED12" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15DDC" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94458,7 +94458,7 @@
     <description>Faktor für langsamen Ladedruckeingriff auf rlmax durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EC6E" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15DB8" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94500,7 +94500,7 @@
     <description>Faktor für schnellen LDR-Eingriff(Absenkung)</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED12" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15DCA" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -94542,7 +94542,7 @@
     <description>Wichtungsfaktor für langsamen Ladedruckeingriff auf rlmax durch KR</description>
     <CATEGORYMEM index="0" category="239" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EC6E" mmedelementsizebits="16" mmedmajorstridebits="16" />
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x15DB8" mmedelementsizebits="16" mmedmajorstridebits="16" />
       <units>Grad KW</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
@@ -96104,7 +96104,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -96144,7 +96144,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -96184,7 +96184,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -96224,7 +96224,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -96264,7 +96264,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -96304,7 +96304,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedaddress="0x1A74D" mmedelementsizebits="8" mmedmajorstridebits="8" />
+      <EMBEDDEDDATA mmedaddress="0x1A5B1" mmedelementsizebits="8" mmedmajorstridebits="8" />
       <indexcount>6</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
