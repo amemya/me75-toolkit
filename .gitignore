@@ -6,6 +6,6 @@ __pycache__/
 # macOS
 .DS_Store
 
-# ECU Binary / XDF files (リモートpush時に除外したい場合はコメント解除)
-# data/*.bin
-# data/*.BIN
+# ECU ROM binaries (exclude OEM & commercial tuner dumps / built ROMs)
+*.bin
+*.BIN
