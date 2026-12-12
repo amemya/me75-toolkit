@@ -1,81 +1,85 @@
 # me75-toolkit
 
+**English** | [日本語 (README.ja.md)](./README.ja.md)
+
 > **Bosch ME7.5 (VAG 1.8T) ROM analysis & calibration toolkit — C167 disassembly-driven XDF auto-alignment, physical map diffing, and deterministic ROM building.**
 
-VW Golf 4 / Bora 1.8T (`AUM`) などに搭載される **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** 向けの Python 解析・ROM構築ツールキットです（外部ライブラリ不要・Python 3 標準ライブラリのみで動作）。
+A zero-dependency Python 3 toolkit for reverse-engineering, auditing, and building **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** ECU binaries for VAG 1.8T 20V (`AUM` / `AUQ` / `AWP` etc.) platforms.
 
-生バイナリの目視推測に頼らず、**C167 機械語のキャリブレーション参照抽出＋Viterbi 動的計画法による異品番間 `.xdf` 自動アライメント**、**全4,359定義項目＋未定義生バイト領域の物理値差分解析**、**上位フラッシュ (`0xFE000..`) カスタムマルチマップ解析**、および **軸一致アサーション付きの決定論的ROMビルド** を行います。
-
----
-
-## 主な機能
-
-* **C167 逆アセンブル駆動の XDF 自動アライメント (`src/c167_aligner.py`)**
-  * `06A906032HN.xdf`（フル DAMOS 相当・重複排除後 4,359 項目）をマスター定義とし、対象 `.bin` の C167 命令列（`DPP0=0x204`, `DPP1=0x205`, `EXTP #0x204..0x20B`, `EXTS #0x81..0x82`, 補間ルーチン `R12/R13` ペア）を解析して異品番・異SWビルド専用の `.xdf` を自動生成します。
-* **物理値 ＆ 未定義領域の網羅的差分解析 (`src/xdf_parser.py`, `src/diff_analyzer.py`, `src/generate_reports.py`)**
-  * 全スカラー定数・1D/2Dマップを物理値へ変換して純正ROMと比較し、XDF未定義の差分クラスタ（ソフトコーディング許可テーブルやPコード表など）も漏れなく抽出。CSV / JSON / インタラクティブヒートマップ HTML を出力します。
-* **社外チューンドROM・マルチマップ解析 (`src/analyze_es.py`, `src/analyze_lp.py`)**
-  * Stage 1 ROM（`06A906032ES` NEUSPEED / イシカワエンジニアリング）の対純正変更マップ抽出や、Stage 3 ROM（`06A906032LP` Revo Technik）の `0xFE000..0xFFFFF` カスタムコード＆SPSマルチマップ構造のデコード・可視化に対応。
-* **決定論的クリーンROMビルダー (`src/build_en_roms.py`)**
-  * 3者間コンテキスト照合に基づく日本仕様 5MT (`06A906032EN`) の完全純正復元ROM生成、および X軸・Y軸のバイト完全一致アサーションを強制したうえでの Stage 1 マップ 1:1 移植ROM生成を行います。
+Instead of relying on fragile heuristic hex-hunting, `me75-toolkit` disassembles C167 calibration pointer references directly from the binary to automatically align full DAMOS-derived TunerPro `.xdf` definitions across different ECU part numbers and software builds.
 
 ---
 
-## ディレクトリ構成
+## Key Features
+
+* **C167 Disassembly-Driven XDF Auto-Alignment (`src/c167_aligner.py`)**
+  * Extracts C167 calibration memory references (`DPP0=0x204`, `DPP1=0x205`, `EXTP #0x204..0x20B`, `EXTS #0x81..0x82`, and `(R12, R13)` map-lookup register pairs) and aligns a 4,359-item master DAMOS XDF (`06A906032HN.xdf`) onto arbitrary ME7.5 1.8T software builds via Viterbi dynamic programming.
+* **Full Physical & Unmapped Raw-Byte Diff Engine (`src/xdf_parser.py`, `src/diff_analyzer.py`, `src/generate_reports.py`)**
+  * Decodes scalars, 1D curves, and 2D maps into physical engineering units, diffs all 4,359 defined calibration items against OEM stock, and audits every unmapped raw-byte diff cluster (e.g., VCDS soft-coding tables, SAE P-code lookup tables, embedded axis headers). Exports CSV, JSON, and self-contained interactive HTML heatmap dashboards.
+* **Aftermarket Tune & High-Flash Multi-Map Inspection (`src/analyze_es.py`, `src/analyze_lp.py`)**
+  * Produces vs-stock engineering breakdowns for Stage 1 calibrations (`06A906032ES` NEUSPEED / Ishikawa Engineering) as well as custom high-flash (`0xFE000..0xFFFFF`) C167 hook code and SPS multi-map boost/timing/fuel surfaces (`06A906032LP` Revo Technik Stage 3).
+* **Deterministic Clean ROM Builder (`src/build_en_roms.py`)**
+  * Reconstructs pure factory OEM stock ROMs (e.g., Japanese-spec 5MT `06A906032EN`) via 3-way context-window byte auditing, and ports verified calibration maps across ECU variants (e.g., 5AT `ES` -> 5MT `EN`) with strict `assert` checks on C167 `IROM` identity and byte-for-byte X/Y axis equivalence.
+
+---
+
+## Repository Structure
 
 ```text
 me75-toolkit/
-├── AGENTS.md                  # AIコーディングエージェント向けプロジェクト共通ガイド
-├── .agents/                   # エージェント用安全規約 (rules/)・解析/ビルド手順 (skills/)・技術資料
+├── README.md                  # English documentation (default)
+├── README.ja.md               # Japanese documentation
+├── AGENTS.md                  # Root guide for AI coding agents
+├── .agents/                   # Cross-agent safety rules, skills, and ME7.5 architecture references
 │   ├── rules/
 │   │   └── me75-safety-and-conventions.md
 │   └── skills/
 │       ├── me75-xdf-alignment-and-diff/
 │       └── me75-rom-builder-and-porting/
-├── data/                      # 入力 .xdf および解析対象 .bin（※ *.bin は .gitignore により追跡除外）
+├── data/                      # Master/reference .xdf files & local .bin dumps (*.bin gitignored)
 │   ├── 06A906032HN.xdf
 │   └── 06A906032LP_0261207955_367518_publish.xdf
-├── src/                       # 解析・アライメント・ROMビルド用 Python スクリプト（標準ライブラリのみ）
-│   ├── xdf_parser.py          # TunerPro v1.50 XDF パーサー＆物理値デコーダ
-│   ├── c167_aligner.py        # C167 ポインタ抽出＆Viterbi DP XDF自動アライナー
-│   ├── diff_analyzer.py       # XDF全項目＋未定義バイト領域の差分解析エンジン
-│   ├── generate_reports.py    # CSV / インタラクティブHTMLダッシュボード生成
-│   ├── analyze_es.py          # 06A906032ES (Stage 1) アライメント補正＆対純正ダッシュボード生成
-│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) 解析＆ダッシュボード生成
-│   └── build_en_roms.py       # 06A906032EN 純正復元ROM ＆ ES Stage 1 移植ROMビルダー
-├── reports/                   # 生成されたアライメント済み .xdf・解析レポート (.md)・HTMLビューア
+├── src/                       # Pure Python 3 scripts (standard library only)
+│   ├── xdf_parser.py          # TunerPro v1.50 XML parser, deduplicator & physical decoder
+│   ├── c167_aligner.py        # C167 calibration pointer extractor & Viterbi DP XDF aligner
+│   ├── diff_analyzer.py       # 4,359-item physical + unmapped byte-cluster diff engine
+│   ├── generate_reports.py    # CSV & interactive HTML heatmap dashboard generator
+│   ├── analyze_es.py          # 06A906032ES (Stage 1) XDF post-fix & vs-stock dashboard generator
+│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) decoder & dashboard
+│   └── build_en_roms.py       # Deterministic 06A906032EN OEM stock & ES Stage 1 ROM builder
+├── reports/                   # Generated aligned .xdf files, technical reports (.md) & HTML viewers
 │   ├── 06A906032HJ_EN_aligned.xdf
 │   ├── 06A906032ES_aligned.xdf
 │   ├── 06A906032LP_aligned.xdf
-│   ├── analysis_report.md     # 現車 rom1.bin (EN) の不具合原因解析レポート (vs 純正 HJ)
-│   ├── diff_dashboard.html    # rom1.bin vs 純正 HJ インタラクティブ差分ビューア
-│   ├── es_analysis.md         # ES.bin (Stage 1) 対純正解析レポート
-│   ├── es_dashboard.html      # ES.bin vs 純正 インタラクティブ差分ビューア
-│   ├── lp_revo_analysis.md    # LP.bin (Revo Stage 3) 対純正＆マルチマップ解析レポート
-│   ├── lp_revo_dashboard.html # LP.bin vs 純正 インタラクティブ差分ビューア
-│   └── en_es_build_report.md  # 06A906032EN 純正復元＆ES Stage 1 移植ROM ビルド検証レポート
-└── output/                    # ビルド済み 1MB ROM 出力先（※ *.bin は .gitignore により追跡除外）
+│   ├── analysis_report.md     # Root-cause audit of buggy remapped 06A906032EN vs 06A906032HJ stock
+│   ├── diff_dashboard.html    # Interactive heatmap viewer (rom1.bin vs 362287.bin)
+│   ├── es_analysis.md         # 06A906032ES Stage 1 vs-stock calibration breakdown
+│   ├── es_dashboard.html      # Interactive heatmap viewer (ES.bin vs stock)
+│   ├── lp_revo_analysis.md    # 06A906032LP Revo Stage 3 & 0xFE000 multi-map breakdown
+│   ├── lp_revo_dashboard.html # Interactive heatmap viewer (LP.bin vs stock)
+│   └── en_es_build_report.md  # Build manifest & verification report for 06A906032EN ROMs
+└── output/                    # Built 1MB ROM output directory (*.bin gitignored)
 ```
 
-> **Note on `.bin` files**: 著作権および商用チューナー知財保護のため、すべての ECU ダンプ・ビルド済みバイナリ（`*.bin`）は `.gitignore` で Git 追跡外としています。ローカル実行時は `data/` 配下に対象 `.bin` を配置してください。
+> **Note on `.bin` files**: To respect OEM firmware copyright and commercial tuner IP, all raw ECU dumps and generated binaries (`*.bin`) are excluded via `.gitignore`. Place your local `.bin` dumps inside `data/` before running the scripts.
 
 ---
 
-## 使い方（Quick Start）
+## Quick Start
 
-Python 3.9+ があれば追加パッケージのインストールなしでそのまま実行できます。
+Requires **Python 3.9+** with **zero third-party dependencies** (uses Python standard library only).
 
 ```bash
-# 1. rom1.bin (06A906032EN) vs 純正 362287.bin (06A906032HJ) の全差分解析・HTMLレポート生成
+# 1. Run full physical + raw-byte diff & generate HTML dashboard (rom1.bin vs 362287.bin stock)
 python3 src/generate_reports.py
 
-# 2. 06A906032ES (Stage 1) の対純正ダッシュボード再生成
+# 2. Regenerate aligned XDF & vs-stock HTML dashboard for 06A906032ES (Stage 1)
 python3 src/analyze_es.py
 
-# 3. 06A906032LP (Revo Stage 3 Multi-Map) の対純正ダッシュボード再生成
+# 3. Regenerate aligned XDF & vs-stock multi-map HTML dashboard for 06A906032LP (Revo Stage 3)
 python3 src/analyze_lp.py
 
-# 4. 日本仕様 5MT 06A906032EN 純正復元ROM & ES Stage 1 移植ROMのビルド
+# 4. Build factory-restored 06A906032EN (5MT) & 06A906032EN + ES Stage 1 1MB ROMs
 #    -> output/06A906032EN_stock.bin
 #    -> output/06A906032EN_ES_stage1.bin
 python3 src/build_en_roms.py
@@ -83,16 +87,16 @@ python3 src/build_en_roms.py
 
 ---
 
-## 実機書き込み時の重要事項
+## Flashing & Hardware Safety Notes
 
-1. **チェックサム補正 (`ME7Sum.exe`)**：
-   * `src/build_en_roms.py` で生成される `.bin` は正規の ROM チェックサム診断を有効（`CW_NOROMCHKRESET = 0`）に戻してあります。フラッシュ書き込み前に必ず **`ME7Sum.exe`** を通してチェックサムを更新してください。
-2. **CPUマスクROM (`IROM`) と `95040` EEPROM**：
-   * 異品番基板へ Boot 書き込みする際は、先頭 32KB (`0x00000..0x07FFF`) が一致していることを確認してください（`build_en_roms.py` 内で自動 `assert` 済み）。
-   * イモビライザ認証およびソフトコーディング（日本仕様 5MT：`04500`）は基板上の `95040` EEPROM 側に保持されます。
+1. **Flash Checksums (`ME7Sum.exe`)**
+   * Built ROMs explicitly keep normal Bosch ROM checksum verification active (`CW_NOROMCHKRESET = 0`). Always run **`ME7Sum.exe`** (and verify with `ME7Check.exe`) on generated `.bin` files prior to flashing onto `29F800BB`.
+2. **C167 Internal Mask-ROM (`IROM`) & `95040` EEPROM**
+   * When cross-flashing across ME7.5 hardware part numbers in Boot Mode, always verify that the first 32KB (`0x00000..0x07FFF` C167 `IROM`) matches 100% (`build_en_roms.py` enforces this via `assert`).
+   * Immobilizer pairing and VCDS Soft Coding (e.g., `04500` for Japan 5MT vs `04530` for Japan 5AT) reside in the onboard `95040` serial EEPROM.
 
 ---
 
-## AI コーディングエージェント連携 (`.agents/`)
+## AI Coding Agent Integration (`.agents/`)
 
-新規 ECU ダンプの解析や別マップの移植を AI エージェント（Antigravity / Claude Code / Codex / Cursor 等）に依頼する場合は、ルートの `AGENTS.md` および `.agents/` 配下のスキル・安全規約が自動的に文脈と手順を提供します。
+This repository ships with structured rules, runbook skills, and Bosch ME7.5 technical references under `AGENTS.md` and `.agents/` (compatible with Antigravity, Claude Code, Codex, Cursor, and other Agent-Skills-aware coding assistants) so any agent can reliably align new ME7.5 dumps, diagnose calibration bugs (such as `LDDIMNN` PID clamp inversion or `KFMIRL`/`KFMIOP` torque-monitor `P1335` trips), and build verified ROMs.
