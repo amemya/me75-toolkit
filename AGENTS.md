@@ -12,6 +12,7 @@
 * `src/` : 解析・アライメント・検証・ROMビルド用 Python スクリプト群
   * `src/xdf_parser.py` : TunerPro v1.50 XML パーサー・重複カテゴリ統合・物理値デコーダ
   * `src/c167_aligner.py` : C167 逆アセンブル参照抽出 (`DPP0=0x204`, `DPP1=0x205`, `EXTP`, `EXTS`, 近距離/遠距離 `R12..R15` ペア) ＋ Viterbi DP エンジン（`numpy` 高速化＋標準ライブラリフォールバック両対応）
+  * `src/inspect_rom.py` : 1MB `.bin` の素性検査（EPK・品番・32KB `IROM` 互換性・同一SW `Offset 0` 判定・`0xFE000` カスタム領域検出）CLI
   * `src/align_xdf.py` : 任意の ME7.5 1MB `.bin` に対する `.xdf` 自動アライメント＆ランドマーク自動検証 CLI
   * `src/verify_landmarks.py` : 主要25ランドマークの定量物理値レンジ＆軸単調増加チェック CLI
   * `src/audit_roms.py` : 前後16バイト文脈付き3者間バイト照合 (`three-way`) ＆ 全4,359項目ビルド後独立監査 (`post-build`) CLI

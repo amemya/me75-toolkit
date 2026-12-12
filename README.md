@@ -44,6 +44,7 @@ me75-toolkit/
 ├── src/                       # Modular CLI & library scripts
 │   ├── xdf_parser.py          # TunerPro v1.50 XML parser, deduplicator & physical decoder
 │   ├── c167_aligner.py        # C167 calibration pointer extractor & Viterbi DP XDF aligner
+│   ├── inspect_rom.py         # CLI for Step-1 ROM fingerprinting, IROM check, same-SW & 0xFE000 scan
 │   ├── align_xdf.py           # CLI to align XDFs onto any ME7.5 1.8T .bin + auto landmark check
 │   ├── verify_landmarks.py    # CLI enforcing quantitative bounds & axis monotonicity on 25 landmarks
 │   ├── audit_roms.py          # CLI for 16B-context 3-way cluster audit & 4,359-item post-build check
@@ -78,7 +79,10 @@ Requires **Python 3.9+**. All scripts run out-of-the-box with the Python standar
 # Optional: install NumPy for faster Viterbi XDF alignment
 pip install -r requirements.txt
 
-# 1. Align an XDF onto any target ME7.5 1.8T .bin and verify 25 physical landmarks
+# 1. Inspect a new 1MB .bin (EPK, VAG/Bosch IDs, 32KB IROM compatibility, Offset-0 check, 0xFE000 scan)
+python3 src/inspect_rom.py data/LP.bin
+
+# 2. Align an XDF onto any target ME7.5 1.8T .bin and verify 25 physical landmarks
 python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
 python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
 

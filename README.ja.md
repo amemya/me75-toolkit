@@ -44,6 +44,7 @@ me75-toolkit/
 ├── src/                       # 解析・アライメント・検証・ROMビルド用 CLI スクリプト群
 │   ├── xdf_parser.py          # TunerPro v1.50 XDF パーサー＆物理値デコーダ
 │   ├── c167_aligner.py        # C167 ポインタ抽出＆Viterbi DP XDF自動アライナー
+│   ├── inspect_rom.py         # Step-1 素性検査（EPK・品番・IROM互換性・同一SW判定・0xFE000検出）CLI
 │   ├── align_xdf.py           # 任意 ME7.5 1.8T .bin への XDF 自動アライメント＆ランドマーク検証 CLI
 │   ├── verify_landmarks.py    # 主要25ランドマークの定量物理値レンジ＆軸単調増加検証 CLI
 │   ├── audit_roms.py          # 16B文脈付き3者照合 (three-way) ＆ 全4,359項目事後監査 (post-build) CLI
@@ -78,7 +79,10 @@ Python 3.9+ 標準ライブラリのみで全スクリプトが動作します�
 # オプション: Viterbi XDF アライメント高速化用に NumPy を導入
 pip install -r requirements.txt
 
-# 1. 新規/異品番 ME7.5 .bin への XDF 自動アライメントと主要25ランドマーク定量検証
+# 1. 新規 1MB .bin の素性検査（EPK・VAG/Bosch品番・32KB IROM互換・Offset 0判定・0xFE000カスタム領域検出）
+python3 src/inspect_rom.py data/LP.bin
+
+# 2. 新規/異品番 ME7.5 .bin への XDF 自動アライメントと主要25ランドマーク定量検証
 python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
 python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
 

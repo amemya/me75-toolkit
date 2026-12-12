@@ -56,19 +56,21 @@ def align_rom_to_xdf(
             raise FileNotFoundError(f"Base XDF not found: {bx}")
         candidates = [bx]
 
-    best_choice: Optional[Tuple[int, float, Path, List[XdfItem], int]] = None
+    best_choice: Optional[Tuple[int, int, float, Path, List[XdfItem], int]] = None
 
-    for cand_xdf in candidates:
+    for cand_idx, cand_xdf in enumerate(candidates):
         items, _ = parse_xdf(cand_xdf)
         _, transitions, v_score = align_xdf_items_with_score(items, rom, c167=c167, max_shift=max_shift)
         _, lm_results = verify_rom_landmarks(rom, items, use_aligned=True, strict_stock=False)
         lm_passed = sum(1 for r in lm_results if r.passed)
-        key = (lm_passed, v_score)
-        if best_choice is None or key > (best_choice[0], best_choice[1]):
-            best_choice = (lm_passed, v_score, cand_xdf, items, len(transitions))
+        # Prefer master DAMOS XDF (cand_idx == 0, 06A906032HN.xdf) whenever it achieves the same
+        # (or higher) landmark pass count; fall back to derived sibling XDFs only when they pass MORE landmarks!
+        key = (lm_passed, -cand_idx, v_score)
+        if best_choice is None or key > (best_choice[0], best_choice[1], best_choice[2]):
+            best_choice = (lm_passed, -cand_idx, v_score, cand_xdf, items, len(transitions))
 
     assert best_choice is not None
-    lm_passed, best_score, chosen_base, best_items, n_trans = best_choice
+    lm_passed, _, best_score, chosen_base, best_items, n_trans = best_choice
 
     export_aligned_xdf(chosen_base, out_xdf_path, best_items, target_label=rom_path.name)
     print(
