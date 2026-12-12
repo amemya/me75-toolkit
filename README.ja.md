@@ -103,6 +103,9 @@ python3 src/audit_roms.py post-build \
   --xdf xdf/06A906032HJ_EN_aligned.xdf \
   --donor-rom data/ES.bin --donor-xdf xdf/06A906032ES_aligned.xdf \
   --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
+
+# 回帰テスト（約45秒。data/*.bin が無い環境では自動的に skip）
+python3 -m unittest discover -s tests -v
 ```
 
 ---

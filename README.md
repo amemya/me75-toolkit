@@ -102,6 +102,9 @@ python3 src/audit_roms.py post-build \
   --xdf xdf/06A906032HJ_EN_aligned.xdf \
   --donor-rom data/ES.bin --donor-xdf xdf/06A906032ES_aligned.xdf \
   --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
+
+# Regression tests (~45 s; skipped automatically when the local data/*.bin dumps are absent)
+python3 -m unittest discover -s tests -v
 ```
 
 ---

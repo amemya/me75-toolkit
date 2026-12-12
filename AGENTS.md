@@ -20,6 +20,7 @@
   * `src/analyze_lp.py` : `06A906032LP` (Revo Technik Stage 3 SPS マルチマップ `0xFE000..0xFFFFF`) 解析
   * `src/analyze_es.py` : `06A906032ES` (イシカワエンジニアリング / NEUSPEED Stage 1) 対純正解析
   * `src/build_en_roms.py` : 日本仕様 5MT `06A906032EN` 純正復元ROM ＆ `ES` Stage 1 移植ROMの決定論的ビルダー（全4,359項目自動事後監査付き）
+* `tests/test_regression.py` : アライメント再現性・ランドマーク検出・3者照合の判定・post-build ポリシー（HJ への戻しすぎ検知）・ビルド決定性の回帰テスト。**`src/` を変更したら必ず `python3 -m unittest discover -s tests -v` を実行し、全件 OK を確認してからコミットすること**（`data/*.bin` が無い環境では skip される）
 * `.claude/skills` : Claude Code からも `.agents/skills` を自動認識させるためのシンボリックリンク
 * `xdf/` : C167 機械語参照＋Viterbi DP で各品番向けに自動アライメントされた `.xdf` 定義ファイル群
 * `reports/` : 解析・検証レポート (`.md`)、差分サマリー (`.csv` / `.json`)、インタラクティブ差分ビューア (`.html`)
