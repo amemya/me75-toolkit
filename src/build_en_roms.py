@@ -267,8 +267,8 @@ def build_roms(
     out_en_stage1.write_bytes(stage1_en_bytes)
 
     # Full 4,359-item XDF post-build verification against ES.bin & allowlist
-    en_xdf_p = ROOT / "reports" / "06A906032HJ_EN_aligned.xdf"
-    es_xdf_p = ROOT / "reports" / "06A906032ES_aligned.xdf"
+    en_xdf_p = ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf"
+    es_xdf_p = ROOT / "xdf" / "06A906032ES_aligned.xdf"
     if en_xdf_p.exists():
         en_xdf_items, _ = parse_xdf(en_xdf_p)
         es_xdf_items = parse_xdf(es_xdf_p)[0] if es_xdf_p.exists() else None

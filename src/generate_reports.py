@@ -552,7 +552,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         and args.stock.resolve() == default_stock.resolve()
         and args.xdf.resolve() == default_xdf.resolve()
     ):
-        aligned_xdf_out = reports_dir / "06A906032HJ_EN_aligned.xdf"
+        aligned_xdf_out = ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf"
 
     res = analyze_roms(
         xdf_path=args.xdf,

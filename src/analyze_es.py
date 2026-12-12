@@ -24,8 +24,8 @@ def generate_es_dashboard(
 ) -> None:
     es_bin = es_path or (ROOT / "data" / "ES.bin")
     hj_bin = hj_path or (ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin")
-    es_xdf = es_xdf_path or (ROOT / "reports" / "06A906032ES_aligned.xdf")
-    hj_xdf = hj_xdf_path or (ROOT / "reports" / "06A906032HJ_EN_aligned.xdf")
+    es_xdf = es_xdf_path or (ROOT / "xdf" / "06A906032ES_aligned.xdf")
+    hj_xdf = hj_xdf_path or (ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf")
     out_html = out_html_path or (ROOT / "reports" / "es_dashboard.html")
 
     if realign or not es_xdf.exists():
@@ -236,8 +236,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin",
         help="Reference stock .bin",
     )
-    parser.add_argument("--es-xdf", type=Path, default=ROOT / "reports" / "06A906032ES_aligned.xdf")
-    parser.add_argument("--stock-xdf", type=Path, default=ROOT / "reports" / "06A906032HJ_EN_aligned.xdf")
+    parser.add_argument("--es-xdf", type=Path, default=ROOT / "xdf" / "06A906032ES_aligned.xdf")
+    parser.add_argument("--stock-xdf", type=Path, default=ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf")
     parser.add_argument("--out-html", type=Path, default=ROOT / "reports" / "es_dashboard.html")
     parser.add_argument("--realign", action="store_true", help="Re-run C167+Viterbi XDF alignment before generating")
     args = parser.parse_args(argv)

@@ -53,10 +53,11 @@ me75-toolkit/
 │   ├── analyze_es.py          # 06A906032ES (Stage 1) 対純正ダッシュボード生成 CLI
 │   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) 解析＆ダッシュボード生成 CLI
 │   └── build_en_roms.py       # 06A906032EN 純正復元ROM ＆ ES Stage 1 移植ROMビルダー CLI
-├── reports/                   # 生成されたアライメント済み .xdf・解析レポート (.md)・HTMLビューア
+├── xdf/                       # 自動アライメント済み TunerPro .xdf 定義ファイル群（各 4,359 項目）
 │   ├── 06A906032HJ_EN_aligned.xdf
 │   ├── 06A906032ES_aligned.xdf
-│   ├── 06A906032LP_aligned.xdf
+│   └── 06A906032LP_aligned.xdf
+├── reports/                   # 解析・検証レポート (.md)、CSV/JSON、HTMLヒートマップビューア
 │   ├── analysis_report.md     # 現車 rom1.bin (EN) の不具合原因解析レポート (vs 純正 HJ)
 │   ├── diff_dashboard.html    # rom1.bin vs 純正 HJ インタラクティブ差分ビューア
 │   ├── es_analysis.md         # ES.bin (Stage 1) 対純正解析レポート
@@ -83,8 +84,8 @@ pip install -r requirements.txt
 python3 src/inspect_rom.py data/LP.bin
 
 # 2. 新規/異品番 ME7.5 .bin への XDF 自動アライメントと主要25ランドマーク定量検証
-python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
-python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
+python3 src/align_xdf.py data/ES.bin xdf/06A906032ES_aligned.xdf
+python3 src/verify_landmarks.py data/ES.bin xdf/06A906032ES_aligned.xdf
 
 # 2. rom1.bin (06A906032EN) vs 純正 362287.bin (06A906032HJ) の全差分解析・HTMLレポート生成
 #    （異SW同士の場合は --prealigned と --mod-xdf を指定可能）
@@ -99,8 +100,8 @@ python3 src/build_en_roms.py
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_ES_stage1.bin \
   --base output/06A906032EN_stock.bin \
-  --xdf reports/06A906032HJ_EN_aligned.xdf \
-  --donor-rom data/ES.bin --donor-xdf reports/06A906032ES_aligned.xdf \
+  --xdf xdf/06A906032HJ_EN_aligned.xdf \
+  --donor-rom data/ES.bin --donor-xdf xdf/06A906032ES_aligned.xdf \
   --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
 ```
 

@@ -8,7 +8,7 @@
 | **`06A906032EN_ES_stage1.bin`** | `output/06A906032EN_ES_stage1.bin` | `1,048,576 B` (1MB) | `030ea92e06acda0a36463cef03b344fd8878ec0df0fe120a475606b7c01ad7ca` | 日本仕様 5MT (`06A906032EN`) ベース ＋ イシカワエンジニアリング (`ES.bin`) Stage 1 完全移植データ（本命書き込み用） |
 
 * ビルドスクリプト：`src/build_en_roms.py`（決定論的ビルド・全軸一致アサーション付き）
-* 定義ファイル（TunerPro / WinOLS 確認用）：`reports/06A906032HJ_EN_aligned.xdf`（両バイナリとも `Offset 0` で全4,359項目が完全一致）
+* 定義ファイル（TunerPro / WinOLS 確認用）：`xdf/06A906032HJ_EN_aligned.xdf`（両バイナリとも `Offset 0` で全4,359項目が完全一致）
 
 ---
 

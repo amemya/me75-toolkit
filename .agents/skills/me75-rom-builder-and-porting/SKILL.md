@@ -71,19 +71,19 @@ description: >-
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_stock.bin \
   --base data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
-  --xdf reports/06A906032HJ_EN_aligned.xdf
+  --xdf xdf/06A906032HJ_EN_aligned.xdf
 
 # 2. Stage 1 移植ROM vs 純正復元ROM の全4,359項目＋生バイト監査（許可リスト外の変更があれば exit 1 で失敗）
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_ES_stage1.bin \
   --base output/06A906032EN_stock.bin \
-  --xdf reports/06A906032HJ_EN_aligned.xdf \
+  --xdf xdf/06A906032HJ_EN_aligned.xdf \
   --donor-rom data/ES.bin \
-  --donor-xdf reports/06A906032ES_aligned.xdf \
+  --donor-xdf xdf/06A906032ES_aligned.xdf \
   --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
 
 # 3. ビルド済みROMの25ランドマーク物理値＆軸単調増加チェック
-python3 src/verify_landmarks.py output/06A906032EN_ES_stage1.bin reports/06A906032HJ_EN_aligned.xdf
+python3 src/verify_landmarks.py output/06A906032EN_ES_stage1.bin xdf/06A906032HJ_EN_aligned.xdf
 ```
 3. **実機書き込みチェックリストの提示（必須）**：
    * **`ME7Sum.exe` の実行**：書き込み前にユーザー側で `ME7Sum.exe` を通してチェックサムを確定させること。

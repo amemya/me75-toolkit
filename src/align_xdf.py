@@ -2,7 +2,7 @@
 
 Supports automatic base-template selection (`--base-xdf auto`) across:
   - data/06A906032HN.xdf (180hp AUQ / 06A906032HN / 06A906032LP structural layout)
-  - reports/06A906032HJ_EN_aligned.xdf (150hp AUM / 06A906032HJ / EN / ES structural layout, if present)
+  - xdf/06A906032HJ_EN_aligned.xdf (150hp AUM / 06A906032HJ / EN / ES structural layout, if present)
 choosing whichever base XDF achieves full landmark validity and the highest C167+Viterbi
 structural alignment score on the target binary, and then runs quantitative 25-landmark
 verification automatically.
@@ -25,7 +25,7 @@ from xdf_parser import XdfItem, parse_xdf
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_HN_XDF = ROOT / "data" / "06A906032HN.xdf"
-DEFAULT_HJ_XDF = ROOT / "reports" / "06A906032HJ_EN_aligned.xdf"
+DEFAULT_HJ_XDF = ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf"
 
 
 def align_rom_to_xdf(

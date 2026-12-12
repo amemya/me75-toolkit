@@ -26,12 +26,12 @@
 
 ---
 
-## 3. `reports/` および `output/` の主要成果物
+## 3. `xdf/`・`reports/`・`output/` の主要成果物
 
-* **アライメント済みフルXDF（各 4,359 項目）**：
-  * `reports/06A906032HJ_EN_aligned.xdf`：`HJ` (`362287.bin`), `EN` (`rom1.bin`), および `output/06A906032EN_*.bin` に `Offset 0` で完全対応。
-  * `reports/06A906032ES_aligned.xdf`：`ES.bin` 専用にアライメント＆エッジケース補正済み。
-  * `reports/06A906032LP_aligned.xdf`：`LP.bin` 専用にアライメント済み。
+* **アライメント済みフルXDF (`xdf/`, 各 4,359 項目)**：
+  * `xdf/06A906032HJ_EN_aligned.xdf`：`HJ` (`362287.bin`), `EN` (`rom1.bin`), および `output/06A906032EN_*.bin` に `Offset 0` で完全対応。
+  * `xdf/06A906032ES_aligned.xdf`：`ES.bin` 専用にアライメント＆エッジケース補正済み。
+  * `xdf/06A906032LP_aligned.xdf`：`LP.bin` 専用にアライメント済み。
 * **ビルド済み 1MB ROM (`output/`)**：
   * `output/06A906032EN_stock.bin`：日本仕様 5MT `06A906032EN` 完全純正復元ROM（`CLAKAT = 0x13` 日本純正値、`CW_NOROMCHKRESET = 0`）。
   * `output/06A906032EN_ES_stage1.bin`：`06A906032EN_stock.bin` ＋ `ES.bin` の Stage 1 変更8マップ（`LDRXN`, `LDRXNZK`, `KFLDIMX`, `KFLDRL`, `KFZW`, `KFZWOP`, `KFKHFM`, `KFMIZUFIL`）＋リミッター3点（`NMAX=7056`, `NMAXDV=6856`, `VMAXNB=346.0`）完全移植ROM。

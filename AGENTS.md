@@ -21,7 +21,8 @@
   * `src/analyze_es.py` : `06A906032ES` (イシカワエンジニアリング / NEUSPEED Stage 1) 対純正解析
   * `src/build_en_roms.py` : 日本仕様 5MT `06A906032EN` 純正復元ROM ＆ `ES` Stage 1 移植ROMの決定論的ビルダー（全4,359項目自動事後監査付き）
 * `.claude/skills` : Claude Code からも `.agents/skills` を自動認識させるためのシンボリックリンク
-* `reports/` : アライメント済み `.xdf`、解析レポート (`.md`)、インタラクティブ差分ビューア (`.html`)
+* `xdf/` : C167 機械語参照＋Viterbi DP で各品番向けに自動アライメントされた `.xdf` 定義ファイル群
+* `reports/` : 解析・検証レポート (`.md`)、差分サマリー (`.csv` / `.json`)、インタラクティブ差分ビューア (`.html`)
 * `output/` : ビルド済み書き込み用 1MB ROM バイナリ（**実機書き込み前に必ず `ME7Sum.exe` を通すこと**）
 * `.agents/` : エージェント向けルール・手順書（Skills）・ECU技術リファレンス
 

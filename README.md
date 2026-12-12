@@ -53,10 +53,11 @@ me75-toolkit/
 │   ├── analyze_es.py          # 06A906032ES (Stage 1) vs-stock HTML dashboard CLI
 │   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) decoder & dashboard CLI
 │   └── build_en_roms.py       # Deterministic 06A906032EN OEM stock & ES Stage 1 ROM builder CLI
-├── reports/                   # Generated aligned .xdf files, technical reports (.md) & HTML viewers
+├── xdf/                       # Generated aligned TunerPro .xdf files (4,359 items each)
 │   ├── 06A906032HJ_EN_aligned.xdf
 │   ├── 06A906032ES_aligned.xdf
-│   ├── 06A906032LP_aligned.xdf
+│   └── 06A906032LP_aligned.xdf
+├── reports/                   # Technical analysis reports (.md), CSV/JSON & HTML heatmap viewers
 │   ├── analysis_report.md     # Root-cause audit of buggy remapped 06A906032EN vs 06A906032HJ stock
 │   ├── diff_dashboard.html    # Interactive heatmap viewer (rom1.bin vs 362287.bin)
 │   ├── es_analysis.md         # 06A906032ES Stage 1 vs-stock calibration breakdown
@@ -83,8 +84,8 @@ pip install -r requirements.txt
 python3 src/inspect_rom.py data/LP.bin
 
 # 2. Align an XDF onto any target ME7.5 1.8T .bin and verify 25 physical landmarks
-python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
-python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
+python3 src/align_xdf.py data/ES.bin xdf/06A906032ES_aligned.xdf
+python3 src/verify_landmarks.py data/ES.bin xdf/06A906032ES_aligned.xdf
 
 # 2. Run full physical + raw-byte diff & generate HTML dashboard (same-SW or cross-SW via --mod-xdf)
 python3 src/generate_reports.py
@@ -98,8 +99,8 @@ python3 src/build_en_roms.py
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_ES_stage1.bin \
   --base output/06A906032EN_stock.bin \
-  --xdf reports/06A906032HJ_EN_aligned.xdf \
-  --donor-rom data/ES.bin --donor-xdf reports/06A906032ES_aligned.xdf \
+  --xdf xdf/06A906032HJ_EN_aligned.xdf \
+  --donor-rom data/ES.bin --donor-xdf xdf/06A906032ES_aligned.xdf \
   --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
 ```
 

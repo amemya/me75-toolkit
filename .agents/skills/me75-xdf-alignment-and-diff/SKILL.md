@@ -38,13 +38,13 @@ python3 src/inspect_rom.py data/<NEW>.bin
 対象 `.bin` に対応する `.xdf` を生成する際は、手書きスクリプトではなく必ず **`src/align_xdf.py`** と **`src/verify_landmarks.py`** を実行する。
 
 1. **同一SWファミリーの確認**：
-   * `HJ` (`362287`) と `EN` (`363089`) のように C167 実行コードが 100% 同一であれば、マップアドレスはすべて **`Offset 0` で完全一致** する（`reports/06A906032HJ_EN_aligned.xdf` をそのまま使用し、`verify_landmarks.py` で確認するだけでよい）。
+   * `HJ` (`362287`) と `EN` (`363089`) のように C167 実行コードが 100% 同一であれば、マップアドレスはすべて **`Offset 0` で完全一致** する（`xdf/06A906032HJ_EN_aligned.xdf` をそのまま使用し、`verify_landmarks.py` で確認するだけでよい）。
 2. **異SWビルドのアライメント CLI 実行（必須手順）**：
    ```bash
-   python3 src/align_xdf.py data/<NEW>.bin reports/06A906032XX_aligned.xdf
-   python3 src/verify_landmarks.py data/<NEW>.bin reports/06A906032XX_aligned.xdf
+   python3 src/align_xdf.py data/<NEW>.bin xdf/06A906032XX_aligned.xdf
+   python3 src/verify_landmarks.py data/<NEW>.bin xdf/06A906032XX_aligned.xdf
    ```
-   * `align_xdf.py` はデフォルト (`--base-xdf auto`, `--max-shift 2400`) で 180hp AUQ 系テンプレート (`data/06A906032HN.xdf`) と 150hp AUM 系テンプレート (`reports/06A906032HJ_EN_aligned.xdf`) の両方を評価し、ランドマーク通過数と Viterbi スコアが最も高い方を自動選択する（`-1,992 B` 等の大きなシフトにも対応）。
+   * `align_xdf.py` はデフォルト (`--base-xdf auto`, `--max-shift 2400`) で 180hp AUQ 系テンプレート (`data/06A906032HN.xdf`) と 150hp AUM 系テンプレート (`xdf/06A906032HJ_EN_aligned.xdf`) の両方を評価し、ランドマーク通過数と Viterbi スコアが最も高い方を自動選択する（`-1,992 B` 等の大きなシフトにも対応）。
    * 内部で双子マップ `LDRXNZK`、再配置 `DHFM` (`KFMLDMN`/`KFMLDMX`)、遠距離 `R12:R13/R14:R15` 共有軸マップ (`KFLDIMX`)、埋め込み混合ヘッダ (`LAMFA`)、ギア配列先頭ペダルマップ (`KFPED`) を固定アドレスなしの汎用構造ルールで自動解決する。
    * **`verify_landmarks.py` の強制チェック**：`KRKTE` (`0.025..0.160 ms/%`), `TVUB` (電圧に対し単調減少), `MLHFM` (512点単調増加), `LDRXN` (`60..260%` ＆ RPM軸単調増加), `LDDIMNN` (`0..105%`), `KFLDIMX`, `KFLDRL`, `KFPED`, `KFMIRL`, `KFMIOP`, `KFZW`, `KFZWOP`, `LAMFA`, `KFLBTS`, `NMAX`, `VMAXNB` 等 **全25項目の具体的数値レンジとX/Y軸の単調増加** を自動判定し、1項目でも範囲外なら終了コード `1` で失敗する。失敗したまま解析を進めてはならない。
 
@@ -57,19 +57,19 @@ python3 src/inspect_rom.py data/<NEW>.bin
    python3 src/generate_reports.py \
      --stock data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
      --mod data/<TARGET_SAME_SW>.bin \
-     --xdf reports/06A906032HJ_EN_aligned.xdf --prealigned \
+     --xdf xdf/06A906032HJ_EN_aligned.xdf --prealigned \
      --out-dir reports --html-name <target>_diff.html --csv-name <target>_changed.csv --json-name <target>_diff.json
    ```
-   * `--aligned-xdf-out` を指定しない限り、既存の基準 XDF (`06A906032HJ_EN_aligned.xdf`) が上書きされることはない。
+   * `--aligned-xdf-out` を指定しない限り、既存の基準 XDF (`xdf/06A906032HJ_EN_aligned.xdf`) が上書きされることはない。
    * XDF 定義済み項目に加え、`0x10000..0x2FFFF` 内の未定義バイト差分クラスタ（`unmapped_clusters`）もすべて出力される。
 2. **異SW（オフセットが異なる別品番）同士の対純正物理値比較（例：`HJ` 純正 vs `ES.bin` / `LP.bin` / 新規ROM）**：
    * 異なるSW同士ではアドレスが異なるため、**必ず `--prealigned` な純正側 XDF と、Step 2 で生成した `--mod-xdf` をペアで渡すこと**：
    ```bash
    python3 src/generate_reports.py \
      --stock data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
-     --xdf reports/06A906032HJ_EN_aligned.xdf --prealigned \
+     --xdf xdf/06A906032HJ_EN_aligned.xdf --prealigned \
      --mod data/<NEW>.bin \
-     --mod-xdf reports/06A906032XX_aligned.xdf \
+     --mod-xdf xdf/06A906032XX_aligned.xdf \
      --out-dir reports --html-name <new>_dashboard.html --csv-name <new>_changed.csv --json-name <new>_summary.json
    ```
    * 市場・トランスミッション仕様差（日本OBD `CWOBD=5`, `DCLA` `0x13/0x14`, `TSF=0xFF`, `DKATLRS`, 5AT/5MT差）と実質的なチューニング変更箇所を明確に分離してレポート化する。
