@@ -222,6 +222,7 @@ def build_roms(
     # Double-check key OEM invariants on stock_en:
     assert stock_en[0x1124B:0x1124D] == b"EN", "Part suffix must be EN"
     assert struct.unpack_from("<H", stock_en, 0x159A0)[0] == 4500, "VARDEF must be 04500 (Japan 5MT)"
+    assert 4500 in struct.unpack_from("<24H", stock_en, 0x28002), "0x28002 coding table must accept 04500 (5MT)"
     assert stock_en[0x181BE] == 5, "CWOBD must be 5 (Japan OBD)"
     assert stock_en[0x11C67] == 0, "CW_NOROMCHKRESET must be 0 (OEM)"
     assert stock_en[0x107D8] == 0x13, "CLAKAT must be 0x13 (Japan OEM)"

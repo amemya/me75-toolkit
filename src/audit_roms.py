@@ -29,6 +29,7 @@ import argparse
 from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
+import struct
 import sys
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
@@ -268,9 +269,14 @@ def audit_three_way_clusters(
                 final_dec = "REVERT_TO_REF_STOCK"
                 src_note = "Stage 2 Sibling-tuned item, but these specific bytes are untouched OEM (sibling==ref)"
             elif oem_desc is not None:
-                # e.g. VMAXNB (210 km/h in EN vs 250 in HJ vs 346 in ES): known Japan OEM speed limit!
                 final_dec = "KEEP_TARGET_OEM"
                 src_note = f"Stage 2/3 Sibling tuned here, resolved via OEM profile: {oem_desc}"
+            elif known_oem_profile == "none":
+                final_dec = "UNRESOLVED_ASK_USER"
+                src_note = (
+                    f"Stage 2 Overlaps sibling-tuned item(s) {ov_titles} with no OEM profile — "
+                    "confirm whether market OEM equals ref_stock or target_mod (e.g. VMAXNB)"
+                )
             else:
                 final_dec = "SIBLING_TUNED_REVERT"
                 src_note = f"Stage 2 Overlaps sibling-tuned item(s) {ov_titles}; revert to ref_stock for pure stock base"
@@ -510,6 +516,22 @@ def verify_post_build(
             unmapped_status.append((s, e, False, "unexpected unmapped byte change outside --allow-items"))
             all_ok = False
 
+    if policy == "japan-oem-stock":
+        # Mandatory Japan 5MT 06A906032EN OEM invariants (prevents over-reverting to EU HJ!)
+        coding_words = struct.unpack_from("<24H", built_rom, 0x28002)
+        invariants = [
+            (built_rom[0x1124B:0x1124D] == b"EN", 0x1124B, "ECU part suffix must be 'EN' (0x1124B)"),
+            (struct.unpack_from("<H", built_rom, 0x159A0)[0] == 4500, 0x159A0, "VARDEF must be 4500 (Japan 5MT)"),
+            (4500 in coding_words, 0x28002, "VCDS coding table 0x28002..0x28031 must include 04500 (Japan 5MT)"),
+            (built_rom[0x181BE] == 5, 0x181BE, "CWOBD must be 5 (Japan OBD)"),
+            (built_rom[0x107D8] == 0x13, 0x107D8, "CLAKAT must be 0x13 (Japan OEM, not 0x03 EU or 0x00 decat)"),
+            (built_rom[0x11C67] == 0, 0x11C67, "CW_NOROMCHKRESET must be 0"),
+        ]
+        for inv_ok, inv_addr, inv_msg in invariants:
+            if not inv_ok:
+                all_ok = False
+                unmapped_status.append((inv_addr, inv_addr + 1, False, f"Missing mandatory Japan EN invariant: {inv_msg}"))
+
     verdict_ok: Optional[bool] = all_ok if has_policy else None
     return verdict_ok, changes, unmapped_status
 
@@ -585,11 +607,26 @@ def _cmd_three_way(args: argparse.Namespace) -> int:
             for v in verdicts
             if v.final_decision in ("REVERT_TO_REF_STOCK", "SIBLING_TUNED_REVERT")
         ]
+        byte_overrides = []
+        for v in verdicts:
+            if 0x1078D <= v.start_addr <= 0x10824 and v.final_decision == "KEEP_TARGET_OEM":
+                for p in range(v.start_addr, v.end_addr + 1):
+                    if tgt_b[p] == 0x00 and ref_b[p] != 0x00:
+                        byte_overrides.append(
+                            {
+                                "address_hex": f"0x{p:05X}",
+                                "address": p,
+                                "value_hex": "0x13",
+                                "value": 0x13,
+                                "reason": "Restore zeroed DCLA byte (e.g. CLAKAT decat hack) to Japan OEM 0x13",
+                            }
+                        )
         payload = {
             "raw_counts": raw_counts,
             "final_counts": final_counts,
             "unresolved_count": len(unresolved),
             "revert_regions": revert_spans,
+            "byte_overrides": byte_overrides,
             "clusters": [asdict(v) for v in verdicts],
         }
         args.json_out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
