@@ -6,7 +6,7 @@ description: Safety invariants, binary verification standards, and reporting con
 
 ## 1. バイナリ解析・アライメントの鉄則
 
-* **物理値と軸整合の強制**：1MB (`1,048,576` bytes) の `.bin` を直接目視推測してマップ位置を決め打ちしてはならない。必ず `src/xdf_parser.py` と `src/c167_aligner.py` を用いて C167 機械語のキャリブレーション参照（`DPP0=0x204` -> `0x810000..0x813FFF`、`DPP1=0x205` -> `0x814000..0x817FFF`、`EXTP #0x204..0x20B`、`EXTS #0x81..0x82`、およびテーブル補間サブルーチンへの `R12/R13` ペア渡し）と照合すること。
+* **物理値と軸整合の強制**：1MB (`1,048,576` bytes) の `.bin` を直接目視推測してマップ位置を決め打ちしてはならない。必ず `python3 src/align_xdf.py <target.bin> <out.xdf>` および `python3 src/verify_landmarks.py <target.bin> <out.xdf>` を実行し、C167 機械語のキャリブレーション参照と主要25ランドマークの定量物理値レンジ・軸単調増加を検証すること。
 * **C167 `EXTP`/`EXTS` 解析時の注意**：RAMページ（例：`EXTP #0x00E1` 等）を指す命令をスキップする際、オーバーライド対象の命令数 `cnt` 分（`4 + 4 * cnt` bytes）だけプログラムカウンタを進めないと、直後のRAMアクセス（例：`0x384824`）をキャリブレーション領域（`0x10824`）と誤認してアライメントがズレる（`src/c167_aligner.py` にて対策済み）。
 * **全1MBスキャンの徹底**：キャリブレーション領域 (`0x10000..0x2FFFF`) だけでなく、必ず以下も確認すること：
   1. `0x00000..0x07FFF`（32KB C167 内部マスクROM `IROM`）：基板ハードウェア／CPU互換性の判定基準。
@@ -16,7 +16,7 @@ description: Safety invariants, binary verification standards, and reporting con
 
 ## 2. ROM構築・マップ移植の安全規約
 
-* **均一バイト列 (`0xFF` / `0x00`) の `find()` 禁止**：不具合ROMで安全監視マップ（`KFMIZUFIL` 64B や `KFVPDKLD` 120B 等）が `0xFF` 塗りつぶしされている場合、`other_rom.find(block)` を行うと空きフラッシュ領域の `0xFF` パディングにヒットし「他純正ROMにも存在する正規データ」と誤判定する。3者間比較では必ず **前後8〜16バイトの非均一コンテキストを含めた窓照合** を行うこと。
+* **均一バイト列 (`0xFF` / `0x00`) の `find()` 禁止**：不具合ROMで安全監視マップ（`KFMIZUFIL` 64B や `KFVPDKLD` 120B 等）が `0xFF` 塗りつぶしされている場合、`other_rom.find(block)` を行うと空きフラッシュ領域の `0xFF` パディングにヒットし「他純正ROMにも存在する正規データ」と誤判定する。3者間比較では必ず `python3 src/audit_roms.py three-way --context-bytes 16 ...` による **前後16バイト（隣接差分干渉時のみ最小8バイト両側必須）の周辺コンテキスト窓照合** を使うこと。
 * **対となるマップ・軸の整合性検証**：
   * マップ移植時は **X軸・Y軸（および `KFKHFM` 等の先頭埋め込みヘッダ軸）がコピー元とコピー先で1バイトの差もなく一致すること** を Python の `assert` で強制検証すること。軸が異なる場合は軸ごと移植の影響範囲（共有軸 `SNM16*`, `SRL12*` 等を参照する他マップへの波及）を必ず監査すること。
   * 協調動作するマップペアを片側だけ変更しないこと：
@@ -31,5 +31,5 @@ description: Safety invariants, binary verification standards, and reporting con
 
 ## 3. レポート・スクリプト作成規約
 
-* ビルド・解析スクリプトはワンオフの手作業バイナリ編集ではなく、`src/` 配下に **再現可能で `assert` 検証を備えた Python スクリプト** として残すこと。
+* ビルド・解析スクリプトは相対パス基準（`Path(__file__).resolve().parents[1]`）の CLI として実装し、ハードコードされた環境依存の絶対パスを書かないこと。また ROM ビルド後は必ず `python3 src/audit_roms.py post-build ...` で全4,359項目の事後監査を通すこと。
 * チューンドECUの解析サマリーでは、特に指定がない限り「別の不具合ROMとの比較」ではなく **「純正データに対してどこがどう変更されているか（推定馬力・ブースト・燃調・点火・安全マージン）」** にフォーカスして記述すること。

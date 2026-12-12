@@ -4,7 +4,7 @@
 
 > **Bosch ME7.5 (VAG 1.8T) ROM analysis & calibration toolkit — C167 disassembly-driven XDF auto-alignment, physical map diffing, and deterministic ROM building.**
 
-A zero-dependency Python 3 toolkit for reverse-engineering, auditing, and building **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** ECU binaries for VAG 1.8T 20V (`AUM` / `AUQ` / `AWP` etc.) platforms.
+A Python 3 toolkit for reverse-engineering, auditing, and building **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** ECU binaries for VAG 1.8T 20V (`AUM` / `AUQ` / `AWP` etc.) platforms. Runs with the Python standard library alone, with optional `numpy` (`requirements.txt`) acceleration for Viterbi XDF alignment.
 
 Instead of relying on fragile heuristic hex-hunting, `me75-toolkit` disassembles C167 calibration pointer references directly from the binary to automatically align full DAMOS-derived TunerPro `.xdf` definitions across different ECU part numbers and software builds.
 
@@ -29,6 +29,7 @@ Instead of relying on fragile heuristic hex-hunting, `me75-toolkit` disassembles
 me75-toolkit/
 ├── README.md                  # English documentation (default)
 ├── README.ja.md               # Japanese documentation
+├── requirements.txt           # Optional NumPy accelerator (pure-Python fallback included)
 ├── AGENTS.md                  # Root guide for AI coding agents
 ├── .agents/                   # Cross-agent safety rules, skills, and ME7.5 architecture references
 │   ├── rules/
@@ -36,17 +37,21 @@ me75-toolkit/
 │   └── skills/
 │       ├── me75-xdf-alignment-and-diff/
 │       └── me75-rom-builder-and-porting/
+├── .claude/skills             # Symlink -> ../.agents/skills for native Claude Code discovery
 ├── data/                      # Master/reference .xdf files & local .bin dumps (*.bin gitignored)
 │   ├── 06A906032HN.xdf
 │   └── 06A906032LP_0261207955_367518_publish.xdf
-├── src/                       # Pure Python 3 scripts (standard library only)
+├── src/                       # Modular CLI & library scripts
 │   ├── xdf_parser.py          # TunerPro v1.50 XML parser, deduplicator & physical decoder
 │   ├── c167_aligner.py        # C167 calibration pointer extractor & Viterbi DP XDF aligner
-│   ├── diff_analyzer.py       # 4,359-item physical + unmapped byte-cluster diff engine
-│   ├── generate_reports.py    # CSV & interactive HTML heatmap dashboard generator
-│   ├── analyze_es.py          # 06A906032ES (Stage 1) XDF post-fix & vs-stock dashboard generator
-│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) decoder & dashboard
-│   └── build_en_roms.py       # Deterministic 06A906032EN OEM stock & ES Stage 1 ROM builder
+│   ├── align_xdf.py           # CLI to align XDFs onto any ME7.5 1.8T .bin + auto landmark check
+│   ├── verify_landmarks.py    # CLI enforcing quantitative bounds & axis monotonicity on 25 landmarks
+│   ├── audit_roms.py          # CLI for 16B-context 3-way cluster audit & 4,359-item post-build check
+│   ├── diff_analyzer.py       # Same-SW & cross-SW (--mod-xdf) 4,359-item + raw-byte diff engine
+│   ├── generate_reports.py    # CSV & interactive HTML heatmap dashboard generator CLI
+│   ├── analyze_es.py          # 06A906032ES (Stage 1) vs-stock HTML dashboard CLI
+│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) decoder & dashboard CLI
+│   └── build_en_roms.py       # Deterministic 06A906032EN OEM stock & ES Stage 1 ROM builder CLI
 ├── reports/                   # Generated aligned .xdf files, technical reports (.md) & HTML viewers
 │   ├── 06A906032HJ_EN_aligned.xdf
 │   ├── 06A906032ES_aligned.xdf
@@ -67,22 +72,31 @@ me75-toolkit/
 
 ## Quick Start
 
-Requires **Python 3.9+** with **zero third-party dependencies** (uses Python standard library only).
+Requires **Python 3.9+**. All scripts run out-of-the-box with the Python standard library; installing `numpy` (`pip install -r requirements.txt`) is recommended for faster Viterbi DP alignment.
 
 ```bash
-# 1. Run full physical + raw-byte diff & generate HTML dashboard (rom1.bin vs 362287.bin stock)
+# Optional: install NumPy for faster Viterbi XDF alignment
+pip install -r requirements.txt
+
+# 1. Align an XDF onto any target ME7.5 1.8T .bin and verify 25 physical landmarks
+python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
+python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
+
+# 2. Run full physical + raw-byte diff & generate HTML dashboard (same-SW or cross-SW via --mod-xdf)
 python3 src/generate_reports.py
 
-# 2. Regenerate aligned XDF & vs-stock HTML dashboard for 06A906032ES (Stage 1)
+# 3. Regenerate vs-stock HTML dashboards for 06A906032ES (Stage 1) & 06A906032LP (Revo Stage 3)
 python3 src/analyze_es.py
-
-# 3. Regenerate aligned XDF & vs-stock multi-map HTML dashboard for 06A906032LP (Revo Stage 3)
 python3 src/analyze_lp.py
 
-# 4. Build factory-restored 06A906032EN (5MT) & 06A906032EN + ES Stage 1 1MB ROMs
-#    -> output/06A906032EN_stock.bin
-#    -> output/06A906032EN_ES_stage1.bin
+# 4. Build factory-restored 06A906032EN (5MT) & 06A906032EN + ES Stage 1 1MB ROMs (with 4,359-item audit)
 python3 src/build_en_roms.py
+python3 src/audit_roms.py post-build \
+  --built output/06A906032EN_ES_stage1.bin \
+  --base output/06A906032EN_stock.bin \
+  --xdf reports/06A906032HJ_EN_aligned.xdf \
+  --donor-rom data/ES.bin --donor-xdf reports/06A906032ES_aligned.xdf \
+  --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
 ```
 
 ---

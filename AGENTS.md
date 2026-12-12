@@ -9,13 +9,17 @@
 ## 1. ディレクトリ構成と主要スクリプト
 
 * `data/` : 入力バイナリ (`.bin`, 1,048,576 bytes) および基準 `.xdf` (`06A906032HN.xdf` 等)
-* `src/` : 解析・アライメント・ROMビルド用 Python スクリプト群
+* `src/` : 解析・アライメント・検証・ROMビルド用 Python スクリプト群
   * `src/xdf_parser.py` : TunerPro v1.50 XML パーサー・重複カテゴリ統合・物理値デコーダ
-  * `src/c167_aligner.py` : C167 逆アセンブル参照抽出 (`DPP0=0x204`, `DPP1=0x205`, `EXTP`, `EXTS`, `R12/R13`) ＋ Viterbi DP による異品番間 `.xdf` 自動アライメント
-  * `src/diff_analyzer.py` / `src/generate_reports.py` : 全4,359項目＋XDF未定義領域の差分抽出および Markdown / CSV / HTML ヒートマップ生成
+  * `src/c167_aligner.py` : C167 逆アセンブル参照抽出 (`DPP0=0x204`, `DPP1=0x205`, `EXTP`, `EXTS`, 近距離/遠距離 `R12..R15` ペア) ＋ Viterbi DP エンジン（`numpy` 高速化＋標準ライブラリフォールバック両対応）
+  * `src/align_xdf.py` : 任意の ME7.5 1MB `.bin` に対する `.xdf` 自動アライメント＆ランドマーク自動検証 CLI
+  * `src/verify_landmarks.py` : 主要25ランドマークの定量物理値レンジ＆軸単調増加チェック CLI
+  * `src/audit_roms.py` : 前後16バイト文脈付き3者間バイト照合 (`three-way`) ＆ 全4,359項目ビルド後独立監査 (`post-build`) CLI
+  * `src/diff_analyzer.py` / `src/generate_reports.py` : 全4,359項目＋XDF未定義領域の差分抽出（同一SW `Offset 0` 比較および `--mod-xdf` 異SW間比較の両対応）と CSV / JSON / HTML 生成
   * `src/analyze_lp.py` : `06A906032LP` (Revo Technik Stage 3 SPS マルチマップ `0xFE000..0xFFFFF`) 解析
   * `src/analyze_es.py` : `06A906032ES` (イシカワエンジニアリング / NEUSPEED Stage 1) 対純正解析
-  * `src/build_en_roms.py` : 日本仕様 5MT `06A906032EN` 純正復元ROM ＆ `ES` Stage 1 移植ROMの決定論的ビルダー
+  * `src/build_en_roms.py` : 日本仕様 5MT `06A906032EN` 純正復元ROM ＆ `ES` Stage 1 移植ROMの決定論的ビルダー（全4,359項目自動事後監査付き）
+* `.claude/skills` : Claude Code からも `.agents/skills` を自動認識させるためのシンボリックリンク
 * `reports/` : アライメント済み `.xdf`、解析レポート (`.md`)、インタラクティブ差分ビューア (`.html`)
 * `output/` : ビルド済み書き込み用 1MB ROM バイナリ（**実機書き込み前に必ず `ME7Sum.exe` を通すこと**）
 * `.agents/` : エージェント向けルール・手順書（Skills）・ECU技術リファレンス

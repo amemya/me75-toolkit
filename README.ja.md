@@ -4,7 +4,7 @@
 
 > **Bosch ME7.5 (VAG 1.8T) ROM analysis & calibration toolkit — C167 disassembly-driven XDF auto-alignment, physical map diffing, and deterministic ROM building.**
 
-VW Golf 4 / Bora 1.8T (`AUM`) などに搭載される **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** 向けの Python 解析・ROM構築ツールキットです（外部ライブラリ不要・Python 3 標準ライブラリのみで動作）。
+VW Golf 4 / Bora 1.8T (`AUM`) などに搭載される **Bosch ME7.5 (1MB `29F800BB` Flash / Infineon C167CR)** 向けの Python 解析・ROM構築ツールキットです（Python 標準ライブラリのみで動作可能、`requirements.txt` の `numpy` 導入で Viterbi アライメントを高速化）。
 
 生バイナリの目視推測に頼らず、**C167 機械語のキャリブレーション参照抽出＋Viterbi 動的計画法による異品番間 `.xdf` 自動アライメント**、**全4,359定義項目＋未定義生バイト領域の物理値差分解析**、**上位フラッシュ (`0xFE000..`) カスタムマルチマップ解析**、および **軸一致アサーション付きの決定論的ROMビルド** を行います。
 
@@ -29,6 +29,7 @@ VW Golf 4 / Bora 1.8T (`AUM`) などに搭載される **Bosch ME7.5 (1MB `29F80
 me75-toolkit/
 ├── README.md                  # 英語ドキュメント（GitHub デフォルト表示）
 ├── README.ja.md               # 日本語ドキュメント（本ファイル）
+├── requirements.txt           # Viterbi DP 高速化用オプション依存 (numpy / 未導入時は標準ライブラリで動作)
 ├── AGENTS.md                  # AIコーディングエージェント向けプロジェクト共通ガイド
 ├── .agents/                   # エージェント用安全規約 (rules/)・解析/ビルド手順 (skills/)・技術資料
 │   ├── rules/
@@ -36,17 +37,21 @@ me75-toolkit/
 │   └── skills/
 │       ├── me75-xdf-alignment-and-diff/
 │       └── me75-rom-builder-and-porting/
+├── .claude/skills             # Claude Code 自動認識用シンボリックリンク (-> ../.agents/skills)
 ├── data/                      # 入力 .xdf および解析対象 .bin（※ *.bin は .gitignore により追跡除外）
 │   ├── 06A906032HN.xdf
 │   └── 06A906032LP_0261207955_367518_publish.xdf
-├── src/                       # 解析・アライメント・ROMビルド用 Python スクリプト（標準ライブラリのみ）
+├── src/                       # 解析・アライメント・検証・ROMビルド用 CLI スクリプト群
 │   ├── xdf_parser.py          # TunerPro v1.50 XDF パーサー＆物理値デコーダ
 │   ├── c167_aligner.py        # C167 ポインタ抽出＆Viterbi DP XDF自動アライナー
-│   ├── diff_analyzer.py       # XDF全項目＋未定義バイト領域の差分解析エンジン
-│   ├── generate_reports.py    # CSV / インタラクティブHTMLダッシュボード生成
-│   ├── analyze_es.py          # 06A906032ES (Stage 1) アライメント補正＆対純正ダッシュボード生成
-│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) 解析＆ダッシュボード生成
-│   └── build_en_roms.py       # 06A906032EN 純正復元ROM ＆ ES Stage 1 移植ROMビルダー
+│   ├── align_xdf.py           # 任意 ME7.5 1.8T .bin への XDF 自動アライメント＆ランドマーク検証 CLI
+│   ├── verify_landmarks.py    # 主要25ランドマークの定量物理値レンジ＆軸単調増加検証 CLI
+│   ├── audit_roms.py          # 16B文脈付き3者照合 (three-way) ＆ 全4,359項目事後監査 (post-build) CLI
+│   ├── diff_analyzer.py       # 同一SW / 異SW (--mod-xdf) 対応の全項目＋未定義バイト領域差分解析エンジン
+│   ├── generate_reports.py    # CSV / インタラクティブHTMLダッシュボード生成 CLI
+│   ├── analyze_es.py          # 06A906032ES (Stage 1) 対純正ダッシュボード生成 CLI
+│   ├── analyze_lp.py          # 06A906032LP (Revo Stage 3 SPS Multi-Map) 解析＆ダッシュボード生成 CLI
+│   └── build_en_roms.py       # 06A906032EN 純正復元ROM ＆ ES Stage 1 移植ROMビルダー CLI
 ├── reports/                   # 生成されたアライメント済み .xdf・解析レポート (.md)・HTMLビューア
 │   ├── 06A906032HJ_EN_aligned.xdf
 │   ├── 06A906032ES_aligned.xdf
@@ -67,22 +72,32 @@ me75-toolkit/
 
 ## 使い方（Quick Start）
 
-Python 3.9+ があれば追加パッケージのインストールなしでそのまま実行できます。
+Python 3.9+ 標準ライブラリのみで全スクリプトが動作します（`pip install -r requirements.txt` で `numpy` を入れると XDF アライメントが高速化されます）。
 
 ```bash
-# 1. rom1.bin (06A906032EN) vs 純正 362287.bin (06A906032HJ) の全差分解析・HTMLレポート生成
+# オプション: Viterbi XDF アライメント高速化用に NumPy を導入
+pip install -r requirements.txt
+
+# 1. 新規/異品番 ME7.5 .bin への XDF 自動アライメントと主要25ランドマーク定量検証
+python3 src/align_xdf.py data/ES.bin reports/06A906032ES_aligned.xdf
+python3 src/verify_landmarks.py data/ES.bin reports/06A906032ES_aligned.xdf
+
+# 2. rom1.bin (06A906032EN) vs 純正 362287.bin (06A906032HJ) の全差分解析・HTMLレポート生成
+#    （異SW同士の場合は --prealigned と --mod-xdf を指定可能）
 python3 src/generate_reports.py
 
-# 2. 06A906032ES (Stage 1) の対純正ダッシュボード再生成
+# 3. 06A906032ES (Stage 1) / 06A906032LP (Revo Stage 3 Multi-Map) の対純正ダッシュボード再生成
 python3 src/analyze_es.py
-
-# 3. 06A906032LP (Revo Stage 3 Multi-Map) の対純正ダッシュボード再生成
 python3 src/analyze_lp.py
 
-# 4. 日本仕様 5MT 06A906032EN 純正復元ROM & ES Stage 1 移植ROMのビルド
-#    -> output/06A906032EN_stock.bin
-#    -> output/06A906032EN_ES_stage1.bin
+# 4. 日本仕様 5MT 06A906032EN 純正復元ROM & ES Stage 1 移植ROMのビルド＋全4,359項目事後監査
 python3 src/build_en_roms.py
+python3 src/audit_roms.py post-build \
+  --built output/06A906032EN_ES_stage1.bin \
+  --base output/06A906032EN_stock.bin \
+  --xdf reports/06A906032HJ_EN_aligned.xdf \
+  --donor-rom data/ES.bin --donor-xdf reports/06A906032ES_aligned.xdf \
+  --allow-items KFKHFM,KFZWOP,KFMIZUFIL,KFZW,NMAX,NMAXDV,KFLDIMX,KFLDRL,LDRXN,LDRXNZK,VMAXNB
 ```
 
 ---
