@@ -266,12 +266,25 @@ def build_roms(
     out_en_stock.write_bytes(stock_en_bytes)
     out_en_stage1.write_bytes(stage1_en_bytes)
 
-    # Full 4,359-item XDF post-build verification against ES.bin & allowlist
+    # Full 4,359-item XDF post-build verification for BOTH EN_stock (vs HJ) and EN_ES_stage1 (vs EN_stock & ES)
     en_xdf_p = ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf"
     es_xdf_p = ROOT / "xdf" / "06A906032ES_aligned.xdf"
     if en_xdf_p.exists():
         en_xdf_items, _ = parse_xdf(en_xdf_p)
         es_xdf_items = parse_xdf(es_xdf_p)[0] if es_xdf_p.exists() else None
+
+        ok_stock, stock_changes, stock_unmapped = verify_post_build(
+            built_rom=stock_en_bytes,
+            base_rom=hj,
+            xdf_items=en_xdf_items,
+            policy="japan-oem-stock",
+        )
+        bad_stock_unmapped = [(s, e, n) for s, e, u_ok, n in stock_unmapped if not u_ok]
+        assert ok_stock is True and not bad_stock_unmapped, (
+            f"EN_stock japan-oem-stock audit failed! unmapped={bad_stock_unmapped}, "
+            f"unexpected={[c.title for c in stock_changes if c.allowed is False]}"
+        )
+
         allow_titles = {p.name for p in ES_STAGE1_PATCHES}
         ok_audit, audit_changes, unmapped = verify_post_build(
             built_rom=stage1_en_bytes,
@@ -281,9 +294,10 @@ def build_roms(
             donor_items=es_xdf_items,
             allowed_titles=allow_titles,
         )
-        assert ok_audit and not unmapped, (
-            f"Full 4,359-item XDF post-build audit failed! unmapped={unmapped}, "
-            f"unexpected={[c.title for c in audit_changes if not c.allowed]}"
+        bad_unmapped = [(s, e, n) for s, e, u_ok, n in unmapped if not u_ok]
+        assert ok_audit is True and not bad_unmapped, (
+            f"Full 4,359-item XDF post-build audit failed! unmapped={bad_unmapped}, "
+            f"unexpected={[c.title for c in audit_changes if c.allowed is False]}"
         )
 
     # Print verification summary

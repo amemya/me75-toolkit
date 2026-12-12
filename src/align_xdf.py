@@ -72,26 +72,34 @@ def align_rom_to_xdf(
     assert best_choice is not None
     lm_passed, _, best_score, chosen_base, best_items, n_trans = best_choice
 
-    export_aligned_xdf(chosen_base, out_xdf_path, best_items, target_label=rom_path.name)
-    print(
-        f"Aligned {chosen_base.name} -> {out_xdf_path} for {rom_path.name} "
-        f"(max_shift=+-{max_shift}, C167 refs={len(c167.all_refs)}, R12/R13 pairs={len(c167.r12_r13_pairs)}, "
-        f"segments={n_trans}, Viterbi score={best_score:.1f})"
-    )
+    # Write to a staging file first so a failed verification NEVER leaves a broken XDF at out_xdf_path!
+    out_xdf_path.parent.mkdir(parents=True, exist_ok=True)
+    staging_path = out_xdf_path.with_suffix(out_xdf_path.suffix + ".tmp")
+    export_aligned_xdf(chosen_base, staging_path, best_items, target_label=rom_path.name)
 
     if verify:
-        reloaded_items, _ = parse_xdf(out_xdf_path)
+        reloaded_items, _ = parse_xdf(staging_path)
         ok, results = verify_rom_landmarks(rom, reloaded_items, use_aligned=False, strict_stock=False)
         passed_cnt = sum(1 for r in results if r.passed)
-        print(f"Landmark check: {passed_cnt}/{len(results)} passed.")
         if not ok:
+            staging_path.unlink(missing_ok=True)
+            print(f"Landmark check: {passed_cnt}/{len(results)} passed — aborted writing {out_xdf_path}!", file=sys.stderr)
             for r in results:
                 if not r.passed:
                     print(f"  [FAIL] {r.title:10s} @ 0x{r.address:05X}: {r.detail}", file=sys.stderr)
             raise RuntimeError(
                 f"Aligned XDF failed landmark verification ({passed_cnt}/{len(results)} passed). "
-                "Try increasing --max-shift or specifying --base-xdf."
+                "No output XDF was written. Try increasing --max-shift or specifying --base-xdf."
             )
+
+    staging_path.replace(out_xdf_path)
+    print(
+        f"Aligned {chosen_base.name} -> {out_xdf_path} for {rom_path.name} "
+        f"(max_shift=+-{max_shift}, C167 refs={len(c167.all_refs)}, R12/R13 pairs={len(c167.r12_r13_pairs)}, "
+        f"segments={n_trans}, Viterbi score={best_score:.1f})"
+    )
+    if verify:
+        print(f"Landmark check: {lm_passed}/25 passed.")
 
     return chosen_base, best_items, best_score
 

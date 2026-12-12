@@ -46,7 +46,9 @@ python3 src/inspect_rom.py data/<NEW>.bin
    ```
    * `align_xdf.py` はデフォルト (`--base-xdf auto`, `--max-shift 2400`) で 180hp AUQ 系テンプレート (`data/06A906032HN.xdf`) と 150hp AUM 系テンプレート (`xdf/06A906032HJ_EN_aligned.xdf`) の両方を評価し、ランドマーク通過数と Viterbi スコアが最も高い方を自動選択する（`-1,992 B` 等の大きなシフトにも対応）。
    * 内部で双子マップ `LDRXNZK`、再配置 `DHFM` (`KFMLDMN`/`KFMLDMX`)、遠距離 `R12:R13/R14:R15` 共有軸マップ (`KFLDIMX`)、埋め込み混合ヘッダ (`LAMFA`)、ギア配列先頭ペダルマップ (`KFPED`) を固定アドレスなしの汎用構造ルールで自動解決する。
-   * **`verify_landmarks.py` の強制チェック**：`KRKTE` (`0.025..0.160 ms/%`), `TVUB` (電圧に対し単調減少), `MLHFM` (512点単調増加), `LDRXN` (`60..260%` ＆ RPM軸単調増加), `LDDIMNN` (`0..105%`), `KFLDIMX`, `KFLDRL`, `KFPED`, `KFMIRL`, `KFMIOP`, `KFZW`, `KFZWOP`, `LAMFA`, `KFLBTS`, `NMAX`, `VMAXNB` 等 **全25項目の具体的数値レンジとX/Y軸の単調増加** を自動判定し、1項目でも範囲外なら終了コード `1` で失敗する。失敗したまま解析を進めてはならない。
+   * **`verify_landmarks.py` の強制チェックと非ランドマーク項目の注意**：
+     * `KRKTE`, `TVUB`, `MLHFM`, `LDRXN`, `LDDIMNN`, `KFLDIMX`, `KFLDRL`, `KFPED`, `KFMIRL`, `KFMIOP`, `KFZW`, `KFZWOP`, `LAMFA`, `KFLBTS`, `NMAX`, `VMAXNB` 等 **全25項目の具体的数値レンジとX/Y軸の単調増加** を自動判定する。検証失敗時は `align_xdf.py` は出力 `.xdf` を書き出さずに終了コード `1` で停止する。
+     * **重要（25項目以外の限界）**：25ランドマークが `25/25 PASS` でも、全4,359項目すべての正しさが保証されるわけではない（`verify_landmarks.py` 末尾に表示される `Full-XDF axis monotonicity scan` のとおり、異SWアライメントではアンカーのないマイナー項目が60〜70個ほど軸非単調になり得る）。**レポートや移植でランドマーク以外の項目を引用・使用する際は、必ずその項目のX軸・Y軸の物理値が単調増加かつ妥当な単位レンジにあるか個別に確認すること。**
 
 ---
 
@@ -61,9 +63,9 @@ python3 src/inspect_rom.py data/<NEW>.bin
      --out-dir reports --html-name <target>_diff.html --csv-name <target>_changed.csv --json-name <target>_diff.json
    ```
    * `--aligned-xdf-out` を指定しない限り、既存の基準 XDF (`xdf/06A906032HJ_EN_aligned.xdf`) が上書きされることはない。
-   * XDF 定義済み項目に加え、`0x10000..0x2FFFF` 内の未定義バイト差分クラスタ（`unmapped_clusters`）もすべて出力される。
+   * 同一SWモードでは、XDF 定義済み項目に加え、`0x10000..0x2FFFF` 内の未定義バイト差分クラスタ（`unmapped_clusters`）もすべて出力され、市場仕様差とチューン差分をバイト単位で完全に分離できる。
 2. **異SW（オフセットが異なる別品番）同士の対純正物理値比較（例：`HJ` 純正 vs `ES.bin` / `LP.bin` / 新規ROM）**：
-   * 異なるSW同士ではアドレスが異なるため、**必ず `--prealigned` な純正側 XDF と、Step 2 で生成した `--mod-xdf` をペアで渡すこと**：
+   * 異なるSW同士ではアドレス配置自体が異なるため、**必ず `--prealigned` な純正側 XDF と、Step 2 で生成した `--mod-xdf` をペアで渡すこと**：
    ```bash
    python3 src/generate_reports.py \
      --stock data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
@@ -72,7 +74,7 @@ python3 src/inspect_rom.py data/<NEW>.bin
      --mod-xdf xdf/06A906032XX_aligned.xdf \
      --out-dir reports --html-name <new>_dashboard.html --csv-name <new>_changed.csv --json-name <new>_summary.json
    ```
-   * 市場・トランスミッション仕様差（日本OBD `CWOBD=5`, `DCLA` `0x13/0x14`, `TSF=0xFF`, `DKATLRS`, 5AT/5MT差）と実質的なチューニング変更箇所を明確に分離してレポート化する。
+   * **異SWモードの重要な制限事項**：異SW比較ではメモリ配置が異なるため **`unmapped_clusters` は計算されない（常に `0` 件）**。また、`changed_items` にはチューニング変更だけでなく **Bosch のSW世代間差異やアライメント端数差（1,000項目以上）が混ざって出力される**。したがって異SWモードの結果は全項目の自動一覧としてではなく、主要制御カテゴリ（過給・PID・トルク・燃調・点火・リミッター・診断クラス）を軸確認付きで精査するための材料として使うこと。
 3. **ハードウェア前提の特定**：
    * `MLHFM` / `MLOFS`（エアフロ径変更の有無）
    * `KRKTE` / `TVUB` / `FKKVS`（大容量インジェクター変更の有無：`KRKTE ≈ 0.103..0.105` なら純正317cc、`≈ 0.058..0.063` なら550cc級）

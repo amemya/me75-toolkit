@@ -23,38 +23,53 @@ description: >-
 
 ---
 
-## Step 2: 改変ROMからの純粋な純正復元（3者間コンテキスト窓照合）
+## Step 2: 改変ROMからの純粋な純正復元（多段3者照合パイプライン）
 
-手元に「改変済みの現車品番ROM（例：`rom1.bin` [`EN`]）」と「同一SWコードの欧州純正ROM（例：`362287.bin` [`HJ`]）」および「別品番の同市場ROM（例：`ES.bin` 日本仕様）」がある場合、以下の手順で **1バイトの曖昧さもなく** 純正復元を行う：
+手元に「改変済みの現車品番ROM（例：`rom1.bin` [`EN`]）」と「同一SWコードの欧州純正ROM（例：`362287.bin` [`HJ`]）」および「別品番の同市場ROM（例：`ES.bin` 日本仕様）」がある場合、`src/audit_roms.py three-way` で多段照合を実行する。
 
-1. **3者間コンテキスト照合 CLI の実行（手書き実装ではなく必ず以下のコマンドを使用）**：
+> **重要な前提1（`ES.bin` は Stage 1 チューン済み）**：`ES.bin` は純正ではなく 11項目（`LDRXN, LDRXNZK, KFLDIMX, KFLDRL, KFZW, KFZWOP, KFKHFM, KFMIZUFIL, NMAX, NMAXDV, VMAXNB`）がチューンされている。したがって **日本仕様純正の根拠として `ES == EN` を使ってよいのは `ES` の未改変領域のみ** である。必ず `--sibling-tuned-items es-stage1`（別ROMならそのチューン項目リスト）を渡して `ES` チューン領域を OEM 根拠から除外すること。
+>
+> **重要な前提2（循環参照の禁止）**：`output/06A906032EN_stock.bin` はこの3者照合から作られた生成物であるため、`rom1.bin` 復元時の比較基準 (`--ref-stock` や `--sibling-oem`) に使ってはならない（用途は Step 4 の Stage 1 移植後監査のベースのみ）。
+
+1. **多段3者照合 CLI の実行**：
    ```bash
    python3 src/audit_roms.py three-way \
      --ref-stock data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
      --target-mod data/rom1.bin \
      --sibling-oem data/ES.bin \
-     --context-bytes 16
+     --target-xdf xdf/06A906032HJ_EN_aligned.xdf \
+     --sibling-xdf xdf/06A906032ES_aligned.xdf \
+     --sibling-tuned-items es-stage1 \
+     --known-oem-profile japan-en \
+     --json-out reports/three_way_audit.json
    ```
-2. **前後16バイトの周辺コンテキスト窓による判定仕様**：
-   * `audit_roms.py` は各差分クラスタ `[s..e]` について、基準純正の左16B `ref[s-16:s]` と右16B `ref[e+1:e+17]`（隣接差分干渉時のみ最小8B両側必須）をアンカーとして `sibling-oem` 内の対応位置を一意特定する。
-   * **絶対禁止事項**：`es.find(en[s:e+1])` のように差分データ単体で検索してはならない（`0xFF` 塗りつぶしハック `KFMIZUFIL` 64B や `KFVPDKLD` 120B がROM空き領域の `0xFF` パディングに誤ヒットするため、`audit_roms.py` では文脈なし一致を完全に拒否している）。
-3. **仕分け基準**：
-   * **`ES == HJ`（かつ `EN` のみ異なる）** → 100% 後付けリマップによる改変。`HJ` の純正バイト列へ復元（Revert）する。
-   * **`ES == EN`（周辺コンテキスト込みで一致）** → 100% 日本仕様純正（Factory OEM）の正規設定（`CWOBD=5`, `TSF=0xFF`, `DKATLRS`, `AHEAGW*=0xFFFF`, `FKSTT`, `FNSSM` 等）。`EN` の値を保持（Keep）する。
-   * **ECU固有ID・コーディング領域** → `EN` の EPK (`0x10006..0x1002E`)、品番 `"EN"` (`0x1124B`)、Bosch HW/SW (`0x183C5..0x183D1`)、`VARDEF=4500` (`0x159A0`)、5MTコーディング許可表 (`0x28002..0x28031`)、日本純正 `VMAXNB=210.0 km/h` (`0x1FA3E`) を保持する。
-   * **個別精査ポイント**：`DCLA` ブロック (`0x1078D..0x10824`) のように日本純正が規則的に `0x03 → 0x13` / `0x0D → 0x14` へ置換されている領域で、1バイトだけ `0x00` になっている項目（例：`CLAKAT` `0x107D8`）は後付けの触媒エラー殺しであるため、日本純正の `0x13`（`ES.bin` と同一）へ復元する。
-   * **`CW_NOROMCHKRESET` (`0x11C67`)** は必ず純正の **`0`** に戻す。
+   * 新規車種・別品番で既知プロファイルを使わずに未知箇所を洗い出す場合は `--known-oem-profile none`（デフォルト）で実行する。
+   * **絶対禁止事項**：`es.find(en[s:e+1])` のように周辺文脈なしで差分データ単体を検索してはならない（`0xFF` 塗りつぶしハック `KFMIZUFIL` 64B や `KFVPDKLD` 120B がROM空き領域の `0xFF` パディングに誤ヒットする）。
+
+2. **`NO_CTX_MATCH` / `INSPECT_3WAY` を含む4段階の判定ルール（`audit_roms.py` が自動実行）**：
+   前後16バイトの生バイト文脈照合だけでは、隣接バイトも改変されている場合やSW構造差がある場合に `NO_CTX_MATCH` や `INSPECT_3WAY` になる。これらは以下の順序で処理する：
+   1. **Stage 1 — チェックサム領域の除外 (`CHECKSUM_IGNORE`)**：
+      `0x1FBFE..0x1FFFD`（64×16B マルチポイントチェックサム記述子テーブル：`0x1FC46..0x1FE4C` 等の7バイト差はすべてここ）、`0x8FC3C..0x8FC43`、`0x90B4E..0x90B5E`、`0xFFFE0..0xFFFFF` に該当する場合は判定対象外とし、最終工程の `ME7Sum.exe` に委ねる。
+   2. **Stage 2 — 兄弟ROMチューン領域の分離 (`SIBLING_TUNED_REVERT`)**：
+      `--sibling-tuned-items` に重なるクラスタは、`sibling == target` でも日本純正の根拠には使えない。純正ベースを作る際は原則 `--ref-stock` 側に戻す（日本純正車速制限 `VMAXNB = 210 km/h` のように [ecu-inventory-and-japan-oem.md](./references/ecu-inventory-and-japan-oem.md) §4 で確定している項目のみ target 保持）。
+   3. **Stage 3 — 16B文脈一致 → XDF項目単位の物理値比較 → 既知OEM一覧照合**：
+      * 生バイト16B文脈で `sibling == ref_stock` なら `REVERT_TO_REF_STOCK`、`sibling == target_mod` なら `KEEP_TARGET_OEM`。
+      * 周辺も改変されて `NO_CTX_MATCH` になった領域（例：`EDLDRP/LKVDKNMN`, `CNOKT/KFDZK`, `KFMLDMX`, `LAMFA`, ブーストPID群）は、`--target-xdf` と `--sibling-xdf` で **XDF項目単位の物理値** を読み比べ、`sibling`（未チューン項目）と `ref_stock` が一致すれば `REVERT_TO_REF_STOCK` と判定する。
+      * [ecu-inventory-and-japan-oem.md](./references/ecu-inventory-and-japan-oem.md) §4 の日本OEM領域に該当する場合は `KEEP_TARGET_OEM`（ただし `DCLA` 内で `0x00` 潰しされている `CLAKAT` `0x107D8` のような単発ハックは `0x13` へ復元）。
+   4. **Stage 4 — 未解決クラスタのユーザー確認 (`UNRESOLVED_ASK_USER`)**：
+      上記 1〜3 のいずれでも決まらないクラスタは `=== UNRESOLVED CLUSTERS REQUIRING USER CONFIRMATION ===` に出力される。**エージェントは勝手に推測で決めず、該当アドレス・XDF項目名・3者の値をユーザーに提示して方針を確認すること。**
 
 ---
 
 ## Step 3: チューンドマップの 1:1 移植と強制アサーション
 
-復元したクリーンな `*_stock.bin` に対し、移植元ROM（例：`ES.bin`）からチューニング変更マップ・リミッターのみをパッチ適用するスクリプト（例：`src/build_en_roms.py`）を作成する。
+1. **復元領域リストの構成**：
+   * 新規車両用のビルダースクリプトを組む際は、`audit_roms.py three-way --json-out ...` が出力する JSON 内の `"revert_regions"`（`REVERT_TO_REF_STOCK` / `SIBLING_TUNED_REVERT` と判定された全アドレス範囲リスト）をベースに使い、手作業でのアドレス転記ミスを防ぐこと（完成例：`src/build_en_roms.py`）。
 
-1. **軸データ完全一致の `assert` 強制**：
+2. **軸データ完全一致の `assert` 強制**：
    * 移植するすべての1D/2Dマップについて、参照される **X軸バイト列・Y軸バイト列・先頭埋め込みヘッダ軸バイト列** が移植元と移植先で **1バイトの差もなく完全一致 (`==`)** することをスクリプト内で `assert` する。
    * 万一軸が異なるマップを移植する場合は、その軸が他の未変更マップと共有されていないかを `XDF` 全体で検索し、共有軸なら新軸に合わせてデータを再補間（リサンプリング）するか、共有マップ群への影響を検証すること。
-2. **協調マップのセット移植確認**：
+3. **協調マップのセット移植確認**：
    * `LDRXN` と `LDRXNZK`
    * `KFLDIMX` と `KFLDRL`（かつ `LDDIMNN = 100.0%` が純正維持されていること！）
    * `KFZW` と `KFZWOP`
@@ -67,11 +82,13 @@ description: >-
 ビルド完了後、必ず **`src/audit_roms.py post-build`** および **`src/verify_landmarks.py`** を実行して生成済みバイナリを独立検証する（`src/build_en_roms.py` 内でも `verify_post_build()` が自動実行される）：
 
 ```bash
-# 1. 純正復元ROM vs 欧州純正HJ の全4,359項目差分一覧確認（エンジン制御系の意図しない差分が0件であること）
+# 1. 純正復元ROM vs 欧州純正HJ の全4,359項目＋生バイト監査
+#    ※必ず --policy japan-oem-stock を付けること！（ポリシー/allow-items 未指定だと情報表示のみになり合否判定されない）
 python3 src/audit_roms.py post-build \
   --built output/06A906032EN_stock.bin \
   --base data/Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin \
-  --xdf xdf/06A906032HJ_EN_aligned.xdf
+  --xdf xdf/06A906032HJ_EN_aligned.xdf \
+  --policy japan-oem-stock
 
 # 2. Stage 1 移植ROM vs 純正復元ROM の全4,359項目＋生バイト監査（許可リスト外の変更があれば exit 1 で失敗）
 python3 src/audit_roms.py post-build \

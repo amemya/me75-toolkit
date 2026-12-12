@@ -19,6 +19,11 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from xdf_parser import XdfItem, parse_xdf, read_item_physical
 
 
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_HJ_BIN = ROOT / "data" / "Skoda_Octavia_1.8T_06A906032HJ_0261207436_362287.bin"
+DEFAULT_HJ_XDF = ROOT / "xdf" / "06A906032HJ_EN_aligned.xdf"
+
+
 @dataclass(frozen=True)
 class LandmarkRule:
     title: str
@@ -169,6 +174,34 @@ def verify_rom_landmarks(
     return all_ok, results
 
 
+def count_non_monotonic_table_axes(
+    rom: bytes,
+    items: Sequence[XdfItem],
+    use_aligned: bool = False,
+) -> Tuple[int, int]:
+    """Count tables across the entire XDF whose numeric X or Y axis is not strictly increasing."""
+    non_mono = 0
+    total_with_axes = 0
+    for it in items:
+        if it.kind != "TABLE":
+            continue
+        has_x = it.x_axis is not None and it.x_axis.address is not None and it.x_axis.count >= 2
+        has_y = it.y_axis is not None and it.y_axis.address is not None and it.y_axis.count >= 2
+        if not (has_x or has_y):
+            continue
+        total_with_axes += 1
+        try:
+            _, x_ax, y_ax = read_item_physical(it, rom, use_aligned=use_aligned)
+        except Exception:
+            non_mono += 1
+            continue
+        bad_x = has_x and not _is_strictly_increasing(x_ax)
+        bad_y = has_y and not _is_strictly_increasing(y_ax)
+        if bad_x or bad_y:
+            non_mono += 1
+    return non_mono, total_with_axes
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Verify Bosch ME7.5 1.8T physical landmark bounds and axis monotonicity for an aligned XDF."
@@ -202,7 +235,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not ok:
         print("\nERROR: Landmark verification FAILED — XDF alignment is likely shifted or corrupted!", file=sys.stderr)
         return 1
-    print("\nSUCCESS: All 25 ME7.5 1.8T landmarks and axes passed verification.")
+
+    non_mono, total_ax_tables = count_non_monotonic_table_axes(rom, items, use_aligned=False)
+    base_msg = ""
+    if DEFAULT_HJ_BIN.exists() and DEFAULT_HJ_XDF.exists():
+        hj_items, _ = parse_xdf(DEFAULT_HJ_XDF)
+        hj_nm, _ = count_non_monotonic_table_axes(DEFAULT_HJ_BIN.read_bytes(), hj_items, use_aligned=False)
+        excess = non_mono - hj_nm
+        base_msg = f" (HJ stock baseline: {hj_nm}, excess unanchored/shifted tables: {excess:+d})"
+
+    print(
+        f"\nFull-XDF axis monotonicity scan: {non_mono}/{total_ax_tables} tables have non-monotonic axes{base_msg}."
+    )
+    print(
+        "NOTE: Passing 25 landmarks validates core engine/boost/fuel/ignition blocks, not all 4,359 items. "
+        "Always inspect X/Y axes individually when quoting non-landmark tables in cross-SW analysis!"
+    )
+    print("SUCCESS: All 25 ME7.5 1.8T landmarks and axes passed verification.")
     return 0
 
 
